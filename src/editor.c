@@ -861,6 +861,8 @@ enum
   GADGET_ID_DC_KEEP_WALL_CONTENT,
   GADGET_ID_DC_NO_TIMEOUT_WITH_SHIELD,
   GADGET_ID_DC_LIMIT_MAX_SHIELD_TIME,
+  GADGET_ID_DC_FAST_OPENING_EXITS,
+  GADGET_ID_DC_FAST_OPENING_GATES,
   GADGET_ID_USE_DIGGABLE_LANDMINES,
   GADGET_ID_USE_SPRING_BUG,
   GADGET_ID_USE_TIME_ORB_BUG,
@@ -1332,6 +1334,8 @@ enum
   ED_CHECKBUTTON_ID_DC_KEEP_WALL_CONTENT,
   ED_CHECKBUTTON_ID_DC_NO_TIMEOUT_WITH_SHIELD,
   ED_CHECKBUTTON_ID_DC_LIMIT_MAX_SHIELD_TIME,
+  ED_CHECKBUTTON_ID_DC_FAST_OPENING_EXITS,
+  ED_CHECKBUTTON_ID_DC_FAST_OPENING_GATES,
   ED_CHECKBUTTON_ID_USE_DIGGABLE_LANDMINES,
   ED_CHECKBUTTON_ID_USE_SPRING_BUG,
   ED_CHECKBUTTON_ID_USE_TIME_ORB_BUG,
@@ -4567,6 +4571,22 @@ static struct
     &level.dc_limit_max_shield_time,
     NULL, NULL,
     "Limit maximum shield duration",		"Reset shield time instead of adding it"
+  },
+  {
+    ED_CHECKBUTTON_ID_DC_FAST_OPENING_EXITS,
+    ED_ELEMENT_SETTINGS_XPOS(0),		ED_ELEMENT_SETTINGS_YPOS(1),
+    GADGET_ID_DC_FAST_OPENING_EXITS,		GADGET_ID_NONE,
+    &level.dc_fast_opening_exits,
+    NULL, NULL,
+    "Use fast opening/closing exits",		"Use DC style opening and closing speed"
+  },
+  {
+    ED_CHECKBUTTON_ID_DC_FAST_OPENING_GATES,
+    ED_ELEMENT_SETTINGS_XPOS(0),		ED_ELEMENT_SETTINGS_YPOS(0),
+    GADGET_ID_DC_FAST_OPENING_GATES,		GADGET_ID_NONE,
+    &level.dc_fast_opening_gates,
+    NULL, NULL,
+    "Use fast opening/closing gates",		"Use DC style opening and closing speed"
   },
   {
     ED_CHECKBUTTON_ID_USE_DIGGABLE_LANDMINES,
@@ -13765,6 +13785,8 @@ static boolean checkPropertiesConfig(int element)
       COULD_MOVE_INTO_ACID(element) ||
       MAYBE_DONT_COLLIDE_WITH(element) ||
       IS_SLIPPERY_CAN_FALL(element) ||
+      IS_OPEN_OR_CLOSED_EXIT(element) ||
+      IS_OPEN_OR_CLOSED_GATE(element) ||
       element == EL_BDX_SAND ||
       element == EL_BDX_ROCK ||
       element == EL_BDX_HEAVY_ROCK ||
@@ -13781,16 +13803,7 @@ static boolean checkPropertiesConfig(int element)
       element == EL_DC_MAGIC_WALL ||
       element == EL_LANDMINE ||
       element == EL_DC_LANDMINE ||
-      element == EL_TRAP ||
-      element == EL_EXIT_CLOSED ||
-      element == EL_EXIT_OPEN ||
-      element == EL_STEEL_EXIT_CLOSED ||
-      element == EL_STEEL_EXIT_OPEN ||
-      element == EL_EM_EXIT_CLOSED ||
-      element == EL_EM_EXIT_OPEN ||
-      element == EL_EM_STEEL_EXIT_CLOSED ||
-      element == EL_EM_STEEL_EXIT_OPEN ||
-      element == EL_SP_EXIT_CLOSED)
+      element == EL_TRAP)
   {
     return TRUE;
   }
@@ -14335,6 +14348,12 @@ static void DrawPropertiesConfig(void)
     MapCheckbuttonGadget(ED_CHECKBUTTON_ID_DC_NO_TIMEOUT_WITH_SHIELD);
     MapCheckbuttonGadget(ED_CHECKBUTTON_ID_DC_LIMIT_MAX_SHIELD_TIME);
   }
+
+  if (IS_OPEN_OR_CLOSED_EXIT(properties_element))
+    MapCheckbuttonGadget(ED_CHECKBUTTON_ID_DC_FAST_OPENING_EXITS);
+
+  if (IS_OPEN_OR_CLOSED_GATE(properties_element))
+    MapCheckbuttonGadget(ED_CHECKBUTTON_ID_DC_FAST_OPENING_GATES);
 
   if (level.game_engine_type == GAME_ENGINE_TYPE_RND &&
       COULD_MOVE_INTO_ACID(properties_element) &&

@@ -1615,6 +1615,17 @@ static struct LevelFileConfigInfo chunk_config_ELEM[] =
     TYPE_BOOLEAN,				CONF_VALUE_8_BIT(1),
     &li.exit_open_flash_playfield,		FALSE
   },
+  {
+    EL_EXIT_OPEN,				-1,
+    TYPE_BOOLEAN,				CONF_VALUE_8_BIT(2),
+    &li.dc_fast_opening_exits,			FALSE
+  },
+
+  {
+    EL_SWITCHGATE_OPEN,				-1,
+    TYPE_BOOLEAN,				CONF_VALUE_8_BIT(1),
+    &li.dc_fast_opening_gates,			FALSE
+  },
 
   {
     EL_MM_MCDUFFIN,				-1,
@@ -8033,6 +8044,10 @@ static void LoadLevelFromFileStream_DC(File *file, struct LevelInfo *level, int 
 
   // Diamond Caves resets the shield time when collecting shields instead of adding it
   level->dc_limit_max_shield_time = TRUE;
+
+  // Diamond Caves opens and closes exits and time/switch gates faster than R'n'D
+  level->dc_fast_opening_exits = TRUE;
+  level->dc_fast_opening_gates = TRUE;
 
   // Diamond Caves causes the playfield to flash when the exit is opening
   level->exit_open_flash_playfield = TRUE;

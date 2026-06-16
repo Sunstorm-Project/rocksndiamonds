@@ -11791,6 +11791,21 @@ static void HandleElementChange(int x, int y, int page)
 
   ChangeDelay[x][y]--;
 
+  // check for using DC style fast opening and closing exits and gates
+  if (((level.dc_fast_opening_exits && IS_OPENING_OR_CLOSING_EXIT(element)) ||
+       (level.dc_fast_opening_gates && IS_OPENING_OR_CLOSING_GATE(element))) &&
+      ChangeDelay[x][y] > 0)
+  {
+    int graphic = el_act_dir2img(element, GfxAction[x][y], GfxDir[x][y]);
+
+    // change element twice as fast
+    ChangeDelay[x][y]--;
+
+    // do not skip "new" animation frames (would currently break animation)
+    if (!IS_NEW_FRAME(GfxFrame[x][y], graphic))
+      GfxFrame[x][y]++;
+  }
+
   if (ChangeDelay[x][y] != 0)		// continue element change
   {
     int graphic = el_act_dir2img(element, GfxAction[x][y], GfxDir[x][y]);

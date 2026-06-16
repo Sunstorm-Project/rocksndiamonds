@@ -1020,6 +1020,38 @@
 					 (e) == EL_SHIELD_NORMAL ||			\
 					 (e) == EL_SHIELD_DEADLY)
 
+#define IS_OPEN_OR_CLOSED_EXIT(e)	((e) == EL_EXIT_OPEN ||				\
+					 (e) == EL_EXIT_CLOSED ||			\
+					 (e) == EL_STEEL_EXIT_OPEN ||			\
+					 (e) == EL_STEEL_EXIT_CLOSED ||			\
+					 (e) == EL_EM_EXIT_OPEN ||			\
+					 (e) == EL_EM_EXIT_CLOSED ||			\
+					 (e) == EL_EM_STEEL_EXIT_OPEN ||		\
+					 (e) == EL_EM_STEEL_EXIT_CLOSED ||		\
+					 (e) == EL_SP_EXIT_OPEN ||			\
+					 (e) == EL_SP_EXIT_CLOSED)
+
+#define IS_OPEN_OR_CLOSED_GATE(e)	((e) == EL_SWITCHGATE_OPEN ||			\
+					 (e) == EL_SWITCHGATE_CLOSED ||			\
+					 (e) == EL_TIMEGATE_OPEN ||			\
+					 (e) == EL_TIMEGATE_CLOSED)
+
+#define IS_OPENING_OR_CLOSING_EXIT(e)	((e) == EL_EXIT_OPENING ||			\
+					 (e) == EL_EXIT_CLOSING ||			\
+					 (e) == EL_STEEL_EXIT_OPENING ||		\
+					 (e) == EL_STEEL_EXIT_CLOSING ||		\
+					 (e) == EL_EM_EXIT_OPENING ||			\
+					 (e) == EL_EM_EXIT_CLOSING ||			\
+					 (e) == EL_EM_STEEL_EXIT_OPENING ||		\
+					 (e) == EL_EM_STEEL_EXIT_CLOSING ||		\
+					 (e) == EL_SP_EXIT_OPENING ||			\
+					 (e) == EL_SP_EXIT_CLOSING)
+
+#define IS_OPENING_OR_CLOSING_GATE(e)	((e) == EL_SWITCHGATE_OPENING ||		\
+					 (e) == EL_SWITCHGATE_CLOSING ||		\
+					 (e) == EL_TIMEGATE_OPENING ||			\
+					 (e) == EL_TIMEGATE_CLOSING)
+
 #define IS_DRAWABLE(e)			((e) < EL_BLOCKED)
 #define IS_NOT_DRAWABLE(e)		((e) >= EL_BLOCKED)
 #define TAPE_IS_EMPTY(x)		((x).length == 0)
@@ -4051,6 +4083,8 @@ struct LevelInfo
   boolean dc_keep_wall_content;		// DC style behavior when exploding wall with content
   boolean dc_no_timeout_with_shield;	// DC style behavior of surviving timeout with shield
   boolean dc_limit_max_shield_time;	// DC style behavior of limiting maximum shield time
+  boolean dc_fast_opening_exits;	// DC style behavior of fast opening and closing exits
+  boolean dc_fast_opening_gates;	// DC style behavior of fast opening and closing gates
   boolean use_diggable_landmines;	// DC style behavior when digging traps and (DC) landmines
   boolean use_spring_bug;		// for compatibility with old levels
   boolean use_time_orb_bug;		// for compatibility with old levels
