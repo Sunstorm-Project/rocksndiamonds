@@ -3039,8 +3039,13 @@ static void setLevelFileInfo_FormatLevelFilename(struct LevelFileInfo *lfi, int 
   va_list ap;
 
   va_start(ap, format);
-  vsprintf(basename, format, ap);
+
+  int text_length = vsnprintf(basename, sizeof(basename), format, ap);
+
   va_end(ap);
+
+  if (text_length >= sizeof(basename))
+    Warn("string too long in setLevelFileInfo_FormatLevelFilename() -- truncated");
 
   lfi->type = type;
   lfi->packed = FALSE;

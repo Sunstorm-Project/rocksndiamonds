@@ -1734,11 +1734,13 @@ static void DrawMenuText(struct TextPosInfo *tpi, char *format, ...)
   va_list ap;
 
   va_start(ap, format);
-  vsprintf(buffer, format, ap);
+
+  int text_length = vsnprintf(buffer, sizeof(buffer), format, ap);
+
   va_end(ap);
 
-  if (strlen(buffer) > MAX_OUTPUT_LINESIZE)
-    Fail("string too long in DrawMenuText() -- aborting");
+  if (text_length >= sizeof(buffer))
+    Warn("string too long in DrawMenuText() -- truncated");
 
   DrawTextSAligned(xpos, ypos, buffer, tpi->font, tpi->align);
 }

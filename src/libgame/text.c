@@ -218,11 +218,13 @@ void DrawTextF(int x, int y, int font_nr, char *format, ...)
   va_list ap;
 
   va_start(ap, format);
-  vsprintf(buffer, format, ap);
+
+  int text_length = vsnprintf(buffer, sizeof(buffer), format, ap);
+
   va_end(ap);
 
-  if (strlen(buffer) > MAX_OUTPUT_LINESIZE)
-    Fail("string too long in DrawTextF() -- aborting");
+  if (text_length >= sizeof(buffer))
+    Warn("string too long in DrawTextF() -- truncated");
 
   DrawText(gfx.sx + x, gfx.sy + y, buffer, font_nr);
 }
@@ -233,11 +235,13 @@ void DrawTextFCentered(int y, int font_nr, char *format, ...)
   va_list ap;
 
   va_start(ap, format);
-  vsprintf(buffer, format, ap);
+
+  int text_length = vsnprintf(buffer, sizeof(buffer), format, ap);
+
   va_end(ap);
 
-  if (strlen(buffer) > MAX_OUTPUT_LINESIZE)
-    Fail("string too long in DrawTextFCentered() -- aborting");
+  if (text_length >= sizeof(buffer))
+    Warn("string too long in DrawTextFCentered() -- truncated");
 
   DrawText(gfx.sx + (gfx.sxsize - getTextWidth(buffer, font_nr)) / 2,
 	   gfx.sy + y, buffer, font_nr);
