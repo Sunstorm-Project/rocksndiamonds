@@ -5939,14 +5939,15 @@ static void drawChooseTreeCursorAndText(TreeInfo *ti, boolean active)
   drawChooseTreeText(ti, ti->cl_cursor, active);
 }
 
-static void drawChooseTreeScreen(TreeInfo *ti)
+static void drawChooseTreeScreen(TreeInfo *ti, boolean adjust_scrollbar)
 {
   drawChooseTreeHead(ti);
   drawChooseTreeList(ti);
   drawChooseTreeInfo(ti);
   drawChooseTreeCursorAndText(ti, TRUE);
 
-  AdjustChooseTreeScrollbar(ti, SCREEN_CTRL_ID_SCROLL_VERTICAL);
+  if (adjust_scrollbar)
+    AdjustChooseTreeScrollbar(ti, SCREEN_CTRL_ID_SCROLL_VERTICAL);
 
   // scroll bar and buttons may just have been added after reloading scores
   if (game_status == GAME_MODE_SCORES)
@@ -6052,7 +6053,7 @@ static void HandleChooseTree(int mx, int my, int dx, int dy, int button,
     if (position_set_by_scrollbar)
       ti->cl_first = dy;
 
-    drawChooseTreeScreen(ti);
+    drawChooseTreeScreen(ti, !position_set_by_scrollbar);
 
     return;
   }
@@ -6184,7 +6185,7 @@ static void HandleChooseTree(int mx, int my, int dx, int dy, int button,
       }
 
       if (redraw)
-	drawChooseTreeScreen(ti);
+	drawChooseTreeScreen(ti, !position_set_by_scrollbar);
 
       return;
     }
