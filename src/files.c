@@ -14672,6 +14672,7 @@ static void LoadMenuDesignSettingsFromFilename(char *filename)
       { "menu.list_size.INFO",		&menu.list_size_info[i]		},
       { "menu.list_entry_size.INFO",	&menu.list_entry_size_info[i]	},
       { "menu.tile_size.INFO",		&menu.tile_size_info[i]		},
+      { "menu.draw_masked.INFO",	&menu.draw_masked_info[i]	},
       { "menu.left_spacing.INFO",	&menu.left_spacing_info[i]	},
       { "menu.middle_spacing.INFO",	&menu.middle_spacing_info[i]	},
       { "menu.right_spacing.INFO",	&menu.right_spacing_info[i]	},

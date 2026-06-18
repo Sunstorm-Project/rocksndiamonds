@@ -234,6 +234,7 @@
 #define MENU_SCREEN_INFO_ENTRY_SIZE_RAW		(menu.list_entry_size_info[info_mode])
 #define MENU_SCREEN_INFO_ENTRY_SIZE		(MAX(MENU_SCREEN_INFO_ENTRY_SIZE_RAW,		\
 						     MENU_SCREEN_INFO_TILE_SIZE))
+#define MENU_SCREEN_INFO_MASK_MODE		(menu.draw_masked_info[info_mode])
 #define MENU_SCREEN_INFO_YSTART			MENU_SCREEN_INFO_SPACE_TOP
 #define MENU_SCREEN_INFO_YSTEP			(MENU_SCREEN_INFO_ENTRY_SIZE +			\
 						 MENU_SCREEN_INFO_SPACE_EXTRA)
@@ -3795,6 +3796,7 @@ void DrawInfoScreen_HelpAnim(int start, int max_anims, boolean init)
   int ystep = MENU_SCREEN_INFO_YSTEP;
   int row_height = MENU_SCREEN_INFO_ENTRY_SIZE;
   int tilesize = MENU_SCREEN_INFO_TILE_SIZE;
+  int mask_mode = MENU_SCREEN_INFO_MASK_MODE;
   int yoffset = (row_height - tilesize) / 2;
   int element, action, direction;
   int graphic;
@@ -3883,7 +3885,7 @@ void DrawInfoScreen_HelpAnim(int start, int max_anims, boolean init)
 
     ClearRectangleOnBackground(drawto, xstart, ystart_pos, tilesize, tilesize);
     DrawSizedGraphicAnimationExt(drawto, xstart, ystart_pos,
-				 graphic, sync_frame, tilesize, USE_MASKING);
+				 graphic, sync_frame, tilesize, mask_mode);
 
     if (init)
       DrawInfoScreen_HelpText(element, action, direction, ypos);

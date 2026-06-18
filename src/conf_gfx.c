@@ -9740,6 +9740,8 @@ struct ConfigInfo image_config[] =
 
   { "menu.tile_size.INFO[ELEMENTS]",			"-1"				},
 
+  { "menu.draw_masked.INFO[ELEMENTS]",			"true"				},
+
   { "menu.left_spacing.NAMES",				"0"				},
   { "menu.left_spacing.LEVELS",				"0"				},
   { "menu.left_spacing.LEVELNR",			"0"				},
