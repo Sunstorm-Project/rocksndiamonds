@@ -5919,9 +5919,9 @@ static void drawChooseTreeInfo(TreeInfo *ti)
   DrawBackgroundForFont(SX, SY + ypos, SXSIZE, getFontHeight(font_nr), font_nr);
 
   if (node->parent_link)
-    DrawMenuText(tpi, "leave \"%s\"", node->node_parent->name);
+    DrawMenuText(tpi, "Leave \"%s\"", node->node_parent->name);
   else if (node->level_group)
-    DrawMenuText(tpi, "enter \"%s\"", node->name);
+    DrawMenuText(tpi, "Enter \"%s\"", node->name);
   else if (ti->type == TREE_TYPE_LEVELSET_DIR)
     DrawMenuText(tpi, format_levels, node->levels, text_levels, node->class_desc);
 
