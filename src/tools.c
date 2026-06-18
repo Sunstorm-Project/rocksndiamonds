@@ -12526,6 +12526,9 @@ static void DoFlashPlayfield(int mode)
   static int show_flash_count = 0;
   int num_flash_frames = 16;
 
+  if (program.headless)
+    return;
+
   if (mode == FLASH_PLAYFIELD_MODE_FREE_TEXTURES)
   {
     SDLFreeBitmapTextures(flash_bitmap);
