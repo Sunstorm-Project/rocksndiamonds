@@ -1730,6 +1730,7 @@ static void DrawMenuText(struct TextPosInfo *tpi, char *format, ...)
 
   int xpos = MENU_TEXT_ALIGNED_XPOS(*tpi);
   int ypos = MENU_TEXT_ALIGNED_YPOS(*tpi);
+  int font_width = getFontWidth(tpi->font);
   char buffer[MAX_OUTPUT_LINESIZE + 1];
   va_list ap;
 
@@ -1741,6 +1742,10 @@ static void DrawMenuText(struct TextPosInfo *tpi, char *format, ...)
 
   if (text_length >= sizeof(buffer))
     Warn("string too long in DrawMenuText() -- truncated");
+
+  // truncate text if it does not fit into the playfield viewport
+  if (text_length * font_width > SXSIZE)
+    buffer[SXSIZE / font_width] = '\0';
 
   DrawTextSAligned(xpos, ypos, buffer, tpi->font, tpi->align);
 }
