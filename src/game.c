@@ -3378,6 +3378,21 @@ static void InitGameEngine(void)
   game_em.zigzag_movement = game.zigzag_movement;
   game_sp.zigzag_movement = game.zigzag_movement;
 
+  // set flag if DC style behavior of limiting maximum shield time should be used
+  game.dc_limit_max_shield_time = level.dc_limit_max_shield_time;
+
+  // set flag if DC style behavior of fast opening and closing exits and gates should be used
+  game.dc_fast_opening_exits = level.dc_fast_opening_exits;
+  game.dc_fast_opening_gates = level.dc_fast_opening_gates;
+
+  // unset some flags for DC style behavior if playing tapes from old 4.4.2.0 test versions
+  if (tape.game_version_full < VERSION_IDENT_FULL(4,4,2,0, 1,0,0))
+  {
+    game.dc_limit_max_shield_time = FALSE;
+    game.dc_fast_opening_exits = FALSE;
+    game.dc_fast_opening_gates = FALSE;
+  }
+
 #if 0
   Debug("game:init:level", "level %d: level.game_version  == %s", level_nr,
 	getVersionString(level.game_version));
@@ -11792,8 +11807,8 @@ static void HandleElementChange(int x, int y, int page)
   ChangeDelay[x][y]--;
 
   // check for using DC style fast opening and closing exits and gates
-  if (((level.dc_fast_opening_exits && IS_OPENING_OR_CLOSING_EXIT(element)) ||
-       (level.dc_fast_opening_gates && IS_OPENING_OR_CLOSING_GATE(element))) &&
+  if (((game.dc_fast_opening_exits && IS_OPENING_OR_CLOSING_EXIT(element)) ||
+       (game.dc_fast_opening_gates && IS_OPENING_OR_CLOSING_GATE(element))) &&
       ChangeDelay[x][y] > 0)
   {
     int graphic = el_act_dir2img(element, GfxAction[x][y], GfxDir[x][y]);
@@ -15397,7 +15412,7 @@ static int DigField(struct PlayerInfo *player,
 					   level.shield_deadly_time :
 					   level.shield_normal_time);
 
-      if (level.dc_limit_max_shield_time)
+      if (game.dc_limit_max_shield_time)
       {
 	player->shield_normal_time_left = shield_time;
 	if (element == EL_SHIELD_DEADLY)

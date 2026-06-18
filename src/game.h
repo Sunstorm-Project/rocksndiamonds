@@ -244,6 +244,13 @@ struct GameInfo
   // flag to set if zigzag movement should be used (BD/EM/SP engine only)
   boolean zigzag_movement;
 
+  // flag to set if DC style behavior of limiting maximum shield time should be used
+  boolean dc_limit_max_shield_time;
+
+  // flag to set if DC style behavior of fast opening and closing exits and gates should be used
+  boolean dc_fast_opening_exits;
+  boolean dc_fast_opening_gates;
+
   // variable within running game
   int yamyam_content_nr;
   boolean robot_wheel_active;
