@@ -4751,6 +4751,8 @@ static void DrawInfoScreen_GenericScreenExt(int screen_nr, int num_screens, int 
 
     int start_pos = 0;
 
+    InitWrappedText(0, 0, wrapped_text, start_pos);
+
     while (wrapped_text->line_visible_last < wrapped_text->num_lines - 1)
       InitWrappedText(0, 0, wrapped_text, ++start_pos);
 
