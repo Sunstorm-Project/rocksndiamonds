@@ -564,6 +564,11 @@ static struct LevelFileConfigInfo chunk_config_ELEM[] =
     &li.initial_inventory_content[0][0],	EL_EMPTY, NULL,
     &li.initial_inventory_size[0],		1, MAX_INITIAL_INVENTORY_SIZE
   },
+  {
+    EL_PLAYER_1,				-1,
+    TYPE_BOOLEAN,				CONF_VALUE_8_BIT(18),
+    &li.use_em_style_explosion[0],		FALSE
+  },
 
   {
     EL_PLAYER_2,				-1,
@@ -620,6 +625,11 @@ static struct LevelFileConfigInfo chunk_config_ELEM[] =
     TYPE_ELEMENT_LIST,				CONF_VALUE_BYTES(1),
     &li.initial_inventory_content[1][0],	EL_EMPTY, NULL,
     &li.initial_inventory_size[1],		1, MAX_INITIAL_INVENTORY_SIZE
+  },
+  {
+    EL_PLAYER_2,				-1,
+    TYPE_BOOLEAN,				CONF_VALUE_8_BIT(18),
+    &li.use_em_style_explosion[1],		FALSE
   },
 
   {
@@ -678,6 +688,11 @@ static struct LevelFileConfigInfo chunk_config_ELEM[] =
     &li.initial_inventory_content[2][0],	EL_EMPTY, NULL,
     &li.initial_inventory_size[2],		1, MAX_INITIAL_INVENTORY_SIZE
   },
+  {
+    EL_PLAYER_3,				-1,
+    TYPE_BOOLEAN,				CONF_VALUE_8_BIT(18),
+    &li.use_em_style_explosion[2],		FALSE
+  },
 
   {
     EL_PLAYER_4,				-1,
@@ -734,6 +749,11 @@ static struct LevelFileConfigInfo chunk_config_ELEM[] =
     TYPE_ELEMENT_LIST,				CONF_VALUE_BYTES(1),
     &li.initial_inventory_content[3][0],	EL_EMPTY, NULL,
     &li.initial_inventory_size[3],		1, MAX_INITIAL_INVENTORY_SIZE
+  },
+  {
+    EL_PLAYER_4,				-1,
+    TYPE_BOOLEAN,				CONF_VALUE_8_BIT(18),
+    &li.use_em_style_explosion[3],		FALSE
   },
 
   // (these values are only valid for BD style levels)
@@ -8037,6 +8057,10 @@ static void LoadLevelFromFileStream_DC(File *file, struct LevelInfo *level, int 
 
   // Diamond Caves uses classic (BD/EM style) behavior for magic walls
   level->em_magic_wall_behavior = TRUE;
+
+  // Diamond Caves uses classic (EM style) player explosions
+  level->use_em_style_explosion[0] = TRUE;
+  level->use_em_style_explosion[1] = TRUE;
 
   // Diamond Caves uses special (EM style) behavior (and different speed) for amoeba
   level->dc_amoeba_behavior = TRUE;

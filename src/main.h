@@ -3923,6 +3923,8 @@ struct LevelInfo
   int explosion_element[MAX_PLAYERS];
   boolean use_explosion_element[MAX_PLAYERS];
 
+  boolean use_em_style_explosion[MAX_PLAYERS];
+
   // values for the new EMC elements
   int android_move_time;
   int android_clone_time;

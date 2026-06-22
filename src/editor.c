@@ -887,6 +887,7 @@ enum
   GADGET_ID_USE_START_ELEMENT,
   GADGET_ID_USE_ARTWORK_ELEMENT,
   GADGET_ID_USE_EXPLOSION_ELEMENT,
+  GADGET_ID_USE_EM_STYLE_EXPLOSION,
   GADGET_ID_INITIAL_GRAVITY,
   GADGET_ID_USE_INITIAL_INVENTORY,
   GADGET_ID_CAN_PASS_TO_WALKABLE,
@@ -1360,6 +1361,7 @@ enum
   ED_CHECKBUTTON_ID_USE_START_ELEMENT,
   ED_CHECKBUTTON_ID_USE_ARTWORK_ELEMENT,
   ED_CHECKBUTTON_ID_USE_EXPLOSION_ELEMENT,
+  ED_CHECKBUTTON_ID_USE_EM_STYLE_EXPLOSION,
   ED_CHECKBUTTON_ID_INITIAL_GRAVITY,
   ED_CHECKBUTTON_ID_USE_INITIAL_INVENTORY,
   ED_CHECKBUTTON_ID_CAN_PASS_TO_WALKABLE,
@@ -4779,6 +4781,14 @@ static struct
     &level.use_explosion_element[0],
     NULL, NULL,
     "Use explosion from element:",		"Use explosion properties from element"
+  },
+  {
+    ED_CHECKBUTTON_ID_USE_EM_STYLE_EXPLOSION,
+    ED_ELEMENT_SETTINGS_XPOS(0),		ED_ELEMENT_SETTINGS_YPOS(5),
+    GADGET_ID_USE_EM_STYLE_EXPLOSION,		GADGET_ID_NONE,
+    &level.use_em_style_explosion[0],
+    NULL, NULL,
+    "Use EM style explosion",			"Use explosion like in Emerald Mine"
   },
   {
     ED_CHECKBUTTON_ID_INITIAL_GRAVITY,
@@ -14059,6 +14069,8 @@ static void DrawPropertiesConfig(void)
 	&level.use_artwork_element[player_nr];
       checkbutton_info[ED_CHECKBUTTON_ID_USE_EXPLOSION_ELEMENT].value =
 	&level.use_explosion_element[player_nr];
+      checkbutton_info[ED_CHECKBUTTON_ID_USE_EM_STYLE_EXPLOSION].value =
+	&level.use_em_style_explosion[player_nr];
       checkbutton_info[ED_CHECKBUTTON_ID_INITIAL_GRAVITY].value =
 	&level.initial_player_gravity[player_nr];
 
@@ -14102,6 +14114,7 @@ static void DrawPropertiesConfig(void)
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_USE_INITIAL_INVENTORY);
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_FINISH_DIG_COLLECT);
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_KEEP_WALKABLE_CE);
+      MapCheckbuttonGadget(ED_CHECKBUTTON_ID_USE_EM_STYLE_EXPLOSION);
 
       // draw counter gadgets
       MapCounterButtons(ED_COUNTER_ID_INVENTORY_SIZE);

@@ -6840,6 +6840,8 @@ static void Explode(int ex, int ey, int phase, int mode)
 
       if (level.use_explosion_element[player_nr])
 	explosion_element = level.explosion_element[player_nr];
+      else if (level.use_em_style_explosion[player_nr])
+	explosion_element = EL_EMPTY;
 
       Tile[x][y] = (stored_player[player_nr].active ? EL_EMPTY :
 		    element_info[explosion_element].content.e[xx][yy]);
@@ -6962,6 +6964,10 @@ void Bang(int x, int y)
 	explosion_type = EX_TYPE_CROSS;
       else if (element_info[explosion_element].explosion_type == EXPLODES_1X1)
 	explosion_type = EX_TYPE_CENTER;
+    }
+    else if (level.use_em_style_explosion[player->index_nr])
+    {
+      explosion_type = EX_TYPE_CENTER;
     }
   }
 
