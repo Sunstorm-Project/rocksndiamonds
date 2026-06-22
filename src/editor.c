@@ -4784,7 +4784,7 @@ static struct
   },
   {
     ED_CHECKBUTTON_ID_USE_EM_STYLE_EXPLOSION,
-    ED_ELEMENT_SETTINGS_XPOS(0),		ED_ELEMENT_SETTINGS_YPOS(5),
+    ED_ELEMENT_SETTINGS_XPOS(0),		ED_ELEMENT_SETTINGS_YPOS(13),
     GADGET_ID_USE_EM_STYLE_EXPLOSION,		GADGET_ID_NONE,
     &level.use_em_style_explosion[0],
     NULL, NULL,
@@ -4792,7 +4792,7 @@ static struct
   },
   {
     ED_CHECKBUTTON_ID_INITIAL_GRAVITY,
-    ED_ELEMENT_SETTINGS_XPOS(0),		ED_ELEMENT_SETTINGS_YPOS(13),
+    ED_ELEMENT_SETTINGS_XPOS(0),		ED_ELEMENT_SETTINGS_YPOS(5),
     GADGET_ID_INITIAL_GRAVITY,			GADGET_ID_NONE,
     &level.initial_player_gravity[0],
     NULL, NULL,
@@ -14071,8 +14071,6 @@ static void DrawPropertiesConfig(void)
 	&level.use_explosion_element[player_nr];
       checkbutton_info[ED_CHECKBUTTON_ID_USE_EM_STYLE_EXPLOSION].value =
 	&level.use_em_style_explosion[player_nr];
-      checkbutton_info[ED_CHECKBUTTON_ID_INITIAL_GRAVITY].value =
-	&level.initial_player_gravity[player_nr];
 
       selectbox_info[ED_SELECTBOX_ID_PLAYER_SPEED].value =
 	&level.initial_player_stepsize[player_nr];
@@ -14089,7 +14087,7 @@ static void DrawPropertiesConfig(void)
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_USE_START_ELEMENT);
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_USE_ARTWORK_ELEMENT);
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_USE_EXPLOSION_ELEMENT);
-      MapCheckbuttonGadget(ED_CHECKBUTTON_ID_INITIAL_GRAVITY);
+      MapCheckbuttonGadget(ED_CHECKBUTTON_ID_USE_EM_STYLE_EXPLOSION);
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_CAN_PASS_TO_WALKABLE);
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_SOLVED_BY_ONE_PLAYER);
 
@@ -14109,12 +14107,14 @@ static void DrawPropertiesConfig(void)
 
       checkbutton_info[ED_CHECKBUTTON_ID_USE_INITIAL_INVENTORY].value =
 	&level.use_initial_inventory[player_nr];
+      checkbutton_info[ED_CHECKBUTTON_ID_INITIAL_GRAVITY].value =
+	&level.initial_player_gravity[player_nr];
 
       // draw checkbutton gadgets
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_USE_INITIAL_INVENTORY);
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_FINISH_DIG_COLLECT);
       MapCheckbuttonGadget(ED_CHECKBUTTON_ID_KEEP_WALKABLE_CE);
-      MapCheckbuttonGadget(ED_CHECKBUTTON_ID_USE_EM_STYLE_EXPLOSION);
+      MapCheckbuttonGadget(ED_CHECKBUTTON_ID_INITIAL_GRAVITY);
 
       // draw counter gadgets
       MapCounterButtons(ED_COUNTER_ID_INVENTORY_SIZE);
