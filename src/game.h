@@ -463,6 +463,9 @@ struct PlayerInfo
   int inventory_element[MAX_INVENTORY_SIZE];
   int inventory_infinite_element;
   int inventory_size;
+
+  // flag to set when running into land mine
+  boolean kill_after_moving;
 };
 
 extern struct GameInfo		game;

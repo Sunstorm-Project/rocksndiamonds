@@ -4387,6 +4387,8 @@ void InitGame(void)
     player->inventory_infinite_element = EL_UNDEFINED;
     player->inventory_size = 0;
 
+    player->kill_after_moving = FALSE;
+
     if (level.use_initial_inventory[i])
     {
       for (j = 0; j < level.initial_inventory_size[i]; j++)
@@ -14179,6 +14181,9 @@ void ScrollPlayer(struct PlayerInfo *player, int mode)
       }
     }
 
+    if (player->kill_after_moving)
+      KillPlayer(player);
+
     if (Tile[jx][jy] == EL_EXIT_OPEN ||
 	Tile[jx][jy] == EL_EM_EXIT_OPEN ||
 	Tile[jx][jy] == EL_EM_EXIT_OPENING ||
@@ -15185,12 +15190,18 @@ static int DigField(struct PlayerInfo *player,
     return MP_DONT_RUN_INTO;
   }
 
-  // when using a deadly shield, player can dig traps and (DC) landmines like sand
-  if (player_can_move && player->shield_deadly_time_left > 0 && level.use_diggable_landmines &&
+  // when configured as diggable, player can dig traps and (DC) landmines like sand
+  if (player_can_move && level.use_diggable_landmines &&
       (element == EL_LANDMINE ||
        element == EL_DC_LANDMINE ||
        element == EL_TRAP_ACTIVE))
+  {
     element = EL_SAND;
+
+    // when not using a deadly shield, player is killed after digging traps and (DC) landmines
+    if (player->shield_deadly_time_left == 0)
+      player->kill_after_moving = TRUE;
+  }
 
   if (player_can_move && DONT_RUN_INTO(element))
   {
