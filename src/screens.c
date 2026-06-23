@@ -418,6 +418,8 @@ static int getInfoScreenBackgroundImage_Generic(void);
 static int getInfoScreenBackgroundSound_Generic(void);
 static int getInfoScreenBackgroundMusic_Generic(void);
 
+static void drawChooseTreeScreen(TreeInfo *, boolean);
+
 static struct TokenInfo *getSetupInfoFinal(struct TokenInfo *);
 
 static struct GadgetInfo *screen_gadget[NUM_SCREEN_GADGETS];
@@ -5614,6 +5616,8 @@ static void HandleTypeNameExt(boolean initialize, Key key)
 
     if (game_status == GAME_MODE_MAIN)
       InitializeMainControls(FALSE);
+    else
+      drawChooseTreeScreen(player_name_current, FALSE);
   }
 }
 
