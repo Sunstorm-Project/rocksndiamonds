@@ -34,7 +34,7 @@ char *getProgramTitleString(void)
 char *getVersionString(VersionType version)
 {
   // this function can be called up to ten times before version string gets overwritten
-  static char version_string_array[10][32];
+  static char version_string_array[10][MAX_LINE_LEN];
   static int version_string_nr = 0;
   char *version_string = version_string_array[version_string_nr];
 
