@@ -18041,7 +18041,8 @@ static void HandleTextInputGadgets(struct GadgetInfo *gi)
 {
   int type_id = gi->custom_type_id;
 
-  strcpy(textinput_info[type_id].value, gi->textinput.value);
+  strncpy(textinput_info[type_id].value, gi->textinput.value, textinput_info[type_id].size);
+  textarea_info[type_id].value[textinput_info[type_id].size] = '\0';
 
   if (type_id == ED_TEXTINPUT_ID_ELEMENT_NAME)
   {
