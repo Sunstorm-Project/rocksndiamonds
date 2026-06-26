@@ -5899,8 +5899,8 @@ void NewHighScore(int level_nr, boolean tape_saved)
   struct ScoreEntry new_entry = {{ 0 }}; // (prevent warning from GCC bug 53119)
   boolean one_per_name = FALSE;
 
-  strncpy(new_entry.tape_basename, tape.score_tape_basename, MAX_FILENAME_LEN);
-  strncpy(new_entry.name, setup.player_name, MAX_PLAYER_NAME_LEN);
+  snprintf(new_entry.tape_basename, sizeof(new_entry.tape_basename), "%s", tape.score_tape_basename);
+  snprintf(new_entry.name, sizeof(new_entry.name), "%s", setup.player_name);
 
   new_entry.score = game.score_final;
   new_entry.time = game.score_time_final;
