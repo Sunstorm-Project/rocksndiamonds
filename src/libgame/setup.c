@@ -1164,10 +1164,10 @@ char *getLevelStoryFilename(int level_nr)
 
 static char *getLevelSetTitleMessageBasename(int nr, boolean initial)
 {
-  static char basename[32];
+  static char basename[MAX_FILENAME_LEN];
 
-  sprintf(basename, "%s_%d.txt",
-	  (initial ? "titlemessage_initial" : "titlemessage"), nr + 1);
+  snprintf(basename, sizeof(basename), "%s_%d.txt",
+	   (initial ? "titlemessage_initial" : "titlemessage"), nr + 1);
 
   return basename;
 }
