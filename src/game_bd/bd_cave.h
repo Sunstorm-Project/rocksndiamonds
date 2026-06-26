@@ -758,7 +758,12 @@ void gd_drawcave_game(const GdCave *cave,
 // function to copy a GdString
 static inline char *gd_strcpy(GdString dest, const char *src)
 {
-    return strncpy(dest, src, sizeof(GdString));
+  int max_size = sizeof(GdString) - 1;
+  char *result = strncpy(dest, src, max_size);
+
+  dest[max_size] = '\0';
+
+  return result;
 }
 
 int gd_cave_time_show(const GdCave *cave, int internal_time);
