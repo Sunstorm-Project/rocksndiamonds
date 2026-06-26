@@ -2974,9 +2974,9 @@ static char *getSingleLevelBasenameExt(int nr, char *extension)
   static char basename[MAX_FILENAME_LEN];
 
   if (nr < 0)
-    sprintf(basename, "%s", LEVELTEMPLATE_FILENAME);
+    snprintf(basename, sizeof(basename), "%s", LEVELTEMPLATE_FILENAME);
   else
-    sprintf(basename, "%03d.%s", nr, extension);
+    snprintf(basename, sizeof(basename), "%03d.%s", nr, extension);
 
   return basename;
 }
@@ -5104,7 +5104,7 @@ static void CopyNativeLevel_EM_to_RND(struct LevelInfo *level)
   level->time        = cav->time_seconds;
   level->gems_needed = cav->gems_needed;
 
-  sprintf(level->name, "Level %d", level->file_info.nr);
+  snprintf(level->name, sizeof(level->name), "Level %d", level->file_info.nr);
 
   level->score[SC_EMERALD]	= cav->emerald_score;
   level->score[SC_DIAMOND]	= cav->diamond_score;
@@ -8268,7 +8268,7 @@ static void LoadLevelFromFileInfo_DC(struct LevelInfo *level,
   // set level title, if not properly defined
   if (strEqualCase(level->name, NAMELESS_LEVEL_NAME) ||
       strEqualCase(level->name, "no title"))
-    sprintf(level->name, "Level %d", level_file_info->nr);
+    snprintf(level->name, sizeof(level->name), "Level %d", level_file_info->nr);
 }
 
 
@@ -8540,7 +8540,7 @@ static void LoadLevelFromFileInfo_SB(struct LevelInfo *level,
   }
   else
   {
-    sprintf(level->name, "--> Level %d <--", level_file_info->nr);
+    snprintf(level->name, sizeof(level->name), "--> Level %d <--", level_file_info->nr);
   }
 
   // set all empty fields beyond the border walls to invisible steel wall
@@ -11932,7 +11932,7 @@ static void LoadServerScoreFromCache(int nr)
     {
       char token[MAX_NUMBER_LEN + 1];
 
-      sprintf(token, "%02d.%d", i, j);
+      snprintf(token, sizeof(token), "%02d.%d", i, j);
 
       char *value = getHashEntry(score_hash, token);
 
@@ -12864,7 +12864,7 @@ static void decodeSetupFileHash_Default(SetupFileHash *setup_file_hash)
     {
       char token_string[MAX_LINE_LEN];
 
-      sprintf(token_string, "touch.virtual_buttons.%d.%02d", i, y);
+      snprintf(token_string, sizeof(token_string), "touch.virtual_buttons.%d.%02d", i, y);
 
       char *value_string = getHashEntry(setup_file_hash, token_string);
 
@@ -12890,14 +12890,14 @@ static void decodeSetupFileHash_Default(SetupFileHash *setup_file_hash)
   {
     char prefix[30];
 
-    sprintf(prefix, "%s%d", TOKEN_STR_PLAYER_PREFIX, pnr + 1);
+    snprintf(prefix, sizeof(prefix), "%s%d", TOKEN_STR_PLAYER_PREFIX, pnr + 1);
 
     setup_input = setup.input[pnr];
     for (i = 0; i < ARRAY_SIZE(player_setup_tokens); i++)
     {
       char full_token[100];
 
-      sprintf(full_token, "%s%s", prefix, player_setup_tokens[i].text);
+      snprintf(full_token, sizeof(full_token), "%s%s", prefix, player_setup_tokens[i].text);
       setSetupInfoFromTokenText(setup_file_hash, player_setup_tokens, i, full_token);
     }
     setup.input[pnr] = setup_input;
@@ -13232,7 +13232,7 @@ void SaveSetup_Default(void)
       char token_string[MAX_LINE_LEN];
       char value_string[MAX_LINE_LEN];
 
-      sprintf(token_string, "touch.virtual_buttons.%d.%02d", i, y);
+      snprintf(token_string, sizeof(token_string), "touch.virtual_buttons.%d.%02d", i, y);
 
       for (x = 0; x < grid_xsize; x++)
       {
@@ -13259,7 +13259,7 @@ void SaveSetup_Default(void)
   {
     char prefix[30];
 
-    sprintf(prefix, "%s%d", TOKEN_STR_PLAYER_PREFIX, pnr + 1);
+    snprintf(prefix, sizeof(prefix), "%s%d", TOKEN_STR_PLAYER_PREFIX, pnr + 1);
     fprintf(file, "\n");
 
     setup_input = setup.input[pnr];
@@ -15729,8 +15729,8 @@ void CreateLevelSketchImages(void)
     char *filename1;
     char *filename2;
 
-    sprintf(basename1, "%04d.bmp", i);
-    sprintf(basename2, "%04ds.bmp", i);
+    snprintf(basename1, sizeof(basename1), "%04d.bmp", i);
+    snprintf(basename2, sizeof(basename2), "%04ds.bmp", i);
 
     filename1 = getPath2(global.create_sketch_images_dir, basename1);
     filename2 = getPath2(global.create_sketch_images_dir, basename2);

@@ -1554,7 +1554,7 @@ static int HandleDropFileEvent(char *filename)
   {
     char message[100];
 
-    sprintf(message, "%s set already exists! Replace with new set?",
+    snprintf(message, sizeof(message), "%s set already exists! Replace with new set?",
             (tree_type == TREE_TYPE_LEVELSET_DIR ? "Level" : "Artwork"));
 
     // ask if level or artwork set directory should be replaced (and fail if not)
@@ -1565,7 +1565,7 @@ static int HandleDropFileEvent(char *filename)
     struct tm *now = localtime(&epoch_seconds);
     char suffix[100];
 
-    sprintf(suffix, ".REPLACED-%04d%02d%02d-%02d%02d%02d",
+    snprintf(suffix, sizeof(suffix), ".REPLACED-%04d%02d%02d-%02d%02d%02d",
             now->tm_year + 1900,
             now->tm_mon + 1,
             now->tm_mday,
@@ -1653,20 +1653,20 @@ static void HandleDropCompleteEvent(int num_level_sets_succeeded,
   {
     char message_part1[50];
 
-    sprintf(message_part1, "New %s set%s added",
+    snprintf(message_part1, sizeof(message_part1), "New %s set%s added",
 	    (num_artwork_sets_succeeded == 0 ? "level" :
 	     num_level_sets_succeeded == 0 ? "artwork" : "level and artwork"),
 	    (num_level_sets_succeeded + num_artwork_sets_succeeded > 1 ? "s" : ""));
 
     if (num_files_failed > 0)
-      sprintf(message, "%s, but %d dropped file%s failed!",
+      snprintf(message, sizeof(message), "%s, but %d dropped file%s failed!",
 	      message_part1, num_files_failed, num_files_failed > 1 ? "s" : "");
     else
-      sprintf(message, "%s!", message_part1);
+      snprintf(message, sizeof(message), "%s!", message_part1);
   }
   else if (num_files_failed > 0)
   {
-    sprintf(message, "Failed to process dropped file%s!", num_files_failed > 1 ? "s" : "");
+    snprintf(message, sizeof(message), "Failed to process dropped file%s!", num_files_failed > 1 ? "s" : "");
   }
 
   Request(message, REQ_CONFIRM);

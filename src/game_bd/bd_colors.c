@@ -736,17 +736,17 @@ const char *gd_color_get_string(GdColor color)
 
   if (gd_color_is_atari(color))
   {
-    sprintf(text, "Atari%02x", color & 0xff);
+    snprintf(text, sizeof(text), "Atari%02x", color & 0xff);
     return text;
   }
 
   if (gd_color_is_dtv(color))
   {
-    sprintf(text, "C64DTV%02x", color & 0xff);
+    snprintf(text, sizeof(text), "C64DTV%02x", color & 0xff);
     return text;
   }
 
-  sprintf(text, "#%02x%02x%02x", (color >> 16) & 255, (color >> 8) & 255, color & 255);
+  snprintf(text, sizeof(text), "#%02x%02x%02x", (color >> 16) & 255, (color >> 8) & 255, color & 255);
   return text;
 }
 

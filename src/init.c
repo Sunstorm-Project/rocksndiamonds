@@ -5914,7 +5914,7 @@ static void InitGfx(void)
       char font_token[128];
       int len_font_token;
 
-      sprintf(font_token, "%s_%d", CONFIG_TOKEN_FONT_INITIAL, j + 1);
+      snprintf(font_token, sizeof(font_token),  "%s_%d", CONFIG_TOKEN_FONT_INITIAL, j + 1);
       len_font_token = strlen(font_token);
 
       if (strEqual(image_config[i].token, font_token))

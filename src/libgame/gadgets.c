@@ -452,10 +452,10 @@ static void DrawColorPicker_ColorText(struct GadgetInfo *gi)
     RGBColor color_rgb = get_rgb_from_hsv(gi->colorpicker.color_hsv);
     char text[128];
 
-    sprintf(text, "#%02x%02x%02x",
-            (int) (color_rgb.r * 255),
-            (int) (color_rgb.g * 255),
-            (int) (color_rgb.b * 255));
+    snprintf(text, sizeof(text), "#%02x%02x%02x",
+	     (int) (color_rgb.r * 255),
+	     (int) (color_rgb.g * 255),
+	     (int) (color_rgb.b * 255));
 
     DrawText(x_text, y_text, text, font_nr);
   }
@@ -1639,7 +1639,7 @@ static void HandleGadgetTags(struct GadgetInfo *gi, int first_tag, va_list ap)
 
       case GDI_NUMBER_VALUE:
 	gi->textinput.number_value = va_arg(ap, int);
-	sprintf(gi->textinput.value, "%d", gi->textinput.number_value);
+	snprintf(gi->textinput.value, MAX_GADGET_TEXTSIZE, "%d", gi->textinput.number_value);
 	strcpy(gi->textinput.last_value, gi->textinput.value);
 	gi->textinput.cursor_position = strlen(gi->textinput.value);
 	break;
@@ -1649,7 +1649,7 @@ static void HandleGadgetTags(struct GadgetInfo *gi, int first_tag, va_list ap)
 	if (gi->textinput.number_value < gi->textinput.number_min)
 	{
 	  gi->textinput.number_value = gi->textinput.number_min;
-	  sprintf(gi->textinput.value, "%d", gi->textinput.number_value);
+	  snprintf(gi->textinput.value, MAX_GADGET_TEXTSIZE, "%d", gi->textinput.number_value);
 	  strcpy(gi->textinput.last_value, gi->textinput.value);
 	}
 	break;
@@ -1659,7 +1659,7 @@ static void HandleGadgetTags(struct GadgetInfo *gi, int first_tag, va_list ap)
 	if (gi->textinput.number_value > gi->textinput.number_max)
 	{
 	  gi->textinput.number_value = gi->textinput.number_max;
-	  sprintf(gi->textinput.value, "%d", gi->textinput.number_value);
+	  snprintf(gi->textinput.value, MAX_GADGET_TEXTSIZE, "%d", gi->textinput.number_value);
 	  strcpy(gi->textinput.last_value, gi->textinput.value);
 	}
 	break;
@@ -2017,7 +2017,7 @@ static void HandleGadgetTags(struct GadgetInfo *gi, int first_tag, va_list ap)
 			  value > text->number_max ? text->number_max :
 			  value);
 
-    sprintf(text->value, "%d", text->number_value);
+    snprintf(text->value, MAX_GADGET_TEXTSIZE, "%d", text->number_value);
   }
 
   if (gi->type & GD_TYPE_TEXT_BUTTON)
@@ -2222,7 +2222,7 @@ static void CheckRangeOfNumericInputGadget(struct GadgetInfo *gi)
   if (gi->textinput.number_value > gi->textinput.number_max)
     gi->textinput.number_value = gi->textinput.number_max;
 
-  sprintf(gi->textinput.value, "%d", gi->textinput.number_value);
+  snprintf(gi->textinput.value, MAX_GADGET_TEXTSIZE, "%d", gi->textinput.number_value);
 
   if (gi->textinput.cursor_position < 0)
     gi->textinput.cursor_position = 0;
