@@ -11449,8 +11449,7 @@ static void LoadScore_OLD(int nr)
     {
       if (*line_ptr != ' ' && *line_ptr != '\t' && *line_ptr != '\0')
       {
-	strncpy(scores.entry[i].name, line_ptr, MAX_PLAYER_NAME_LEN);
-	scores.entry[i].name[MAX_PLAYER_NAME_LEN] = '\0';
+	snprintf(scores.entry[i].name, sizeof(scores.entry[i].name), "%s", line_ptr);
 
 	break;
       }
