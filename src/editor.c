@@ -19476,6 +19476,8 @@ static void HandleDrawingAreaInfo(struct GadgetInfo *gi)
   int max_infotext_len = getMaxInfoTextLength();
   char infotext[max_infotext_len + 1];
 
+  infotext[0] = '\0';		// start with empty info text
+
   // pressed Control key: simulate picking element
   if (GetKeyModState() & (KMOD_Control | KMOD_Meta))
     actual_drawing_function = GADGET_ID_PICK_ELEMENT;
