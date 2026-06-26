@@ -8486,13 +8486,13 @@ static char *getElementDescriptionFilename(int element)
   char *filename;
 
   // 1st try: look for element description file for exactly this element
-  sprintf(basename, "%s.txt", element_info[element].token_name);
+  snprintf(basename, sizeof(basename), "%s.txt", element_info[element].token_name);
   filename = getElementDescriptionFilenameExt(basename);
   if (filename != NULL)
     return filename;
 
   // 2nd try: look for element description file for this element's class
-  sprintf(basename, "%s.txt", element_info[element].class_name);
+  snprintf(basename, sizeof(basename), "%s.txt", element_info[element].class_name);
   filename = getElementDescriptionFilenameExt(basename);
   if (filename != NULL)
     return filename;
@@ -9392,6 +9392,7 @@ static void CreateControlButtons(void)
 static void CreateCounterButtons(void)
 {
   int max_infotext_len = getMaxInfoTextLength();
+  char infotext[max_infotext_len + 1];
   int i;
 
   for (i = 0; i < ED_NUM_COUNTERBUTTONS; i++)
@@ -9422,7 +9423,6 @@ static void CreateCounterButtons(void)
       struct GraphicInfo *gd;
       int gd_x1, gd_x2, gd_y1, gd_y2;
       unsigned int event_mask = GD_EVENT_PRESSED | GD_EVENT_REPEATED;
-      char infotext[max_infotext_len + 1];
 
       if (i == ED_COUNTER_ID_SELECT_LEVEL)
       {
@@ -9457,7 +9457,7 @@ static void CreateCounterButtons(void)
       gd_x2 = gd->src_x + gd->pressed_xoffset;
       gd_y2 = gd->src_y + gd->pressed_yoffset;
 
-      sprintf(infotext, "%s counter value by 1, 5 or 10", (j == 0 ? "Decrease" : "Increase"));
+      snprintf(infotext, sizeof(infotext), "%s counter value by 1, 5 or 10", (j == 0 ? "Decrease" : "Increase"));
 
       gi = CreateGadget(GDI_CUSTOM_ID, id,
 			GDI_CUSTOM_TYPE_ID, type_id,
@@ -9609,6 +9609,7 @@ static void CreateTextInputGadgets(void)
 {
   struct GraphicInfo *gd = &graphic_info[IMG_EDITOR_INPUT_TEXT];
   int max_infotext_len = getMaxInfoTextLength();
+  char infotext[max_infotext_len + 1];
   int i;
 
   for (i = 0; i < ED_NUM_TEXTINPUT; i++)
@@ -9619,7 +9620,6 @@ static void CreateTextInputGadgets(void)
     int gd_y2 = gd->src_y + gd->active_yoffset;
     struct GadgetInfo *gi;
     unsigned int event_mask = GD_EVENT_TEXT_RETURN | GD_EVENT_TEXT_LEAVING;
-    char infotext[MAX_OUTPUT_LINESIZE + 1];
     int id = textinput_info[i].gadget_id;
     int type_id = textinput_info[i].gadget_type_id;
     int x, y;
@@ -9653,8 +9653,7 @@ static void CreateTextInputGadgets(void)
     if (textinput_info[i].text_left != NULL)
       x += getTextWidthForGadget(textinput_info[i].text_left);
 
-    sprintf(infotext, "%s", textinput_info[i].infotext);
-    infotext[max_infotext_len] = '\0';
+    snprintf(infotext, sizeof(infotext), "%s", textinput_info[i].infotext);
 
     gi = CreateGadget(GDI_CUSTOM_ID, id,
 		      GDI_CUSTOM_TYPE_ID, type_id,
@@ -9686,6 +9685,7 @@ static void CreateTextInputGadgets(void)
 static void CreateTextAreaGadgets(void)
 {
   int max_infotext_len = getMaxInfoTextLength();
+  char infotext[max_infotext_len + 1];
   int i;
 
   for (i = 0; i < ED_NUM_TEXTAREAS; i++)
@@ -9697,7 +9697,6 @@ static void CreateTextAreaGadgets(void)
     int gd_y2 = gd->src_y + gd->active_yoffset;
     struct GadgetInfo *gi;
     unsigned int event_mask = GD_EVENT_TEXT_LEAVING;
-    char infotext[MAX_OUTPUT_LINESIZE + 1];
     int id = textarea_info[i].gadget_id;
     int type_id = textarea_info[i].gadget_type_id;
     int area_xsize = textarea_info[i].xsize;
@@ -9706,8 +9705,7 @@ static void CreateTextAreaGadgets(void)
     if (type_id != i)
       Fail("'textarea_info' structure corrupted at index %d -- please fix", i);
 
-    sprintf(infotext, "Enter %s", textarea_info[i].infotext);
-    infotext[max_infotext_len] = '\0';
+    snprintf(infotext, sizeof(infotext), "Enter %s", textarea_info[i].infotext);
 
     gi = CreateGadget(GDI_CUSTOM_ID, id,
 		      GDI_CUSTOM_TYPE_ID, type_id,
@@ -9737,7 +9735,7 @@ static void CreateTextAreaGadgets(void)
 static void CreateSelectboxGadgets(void)
 {
   int max_infotext_len = getMaxInfoTextLength();
-
+  char infotext[max_infotext_len + 1];
   int i, j;
 
   for (i = 0; i < ED_NUM_SELECTBOX; i++)
@@ -9750,7 +9748,6 @@ static void CreateSelectboxGadgets(void)
     int gd_y2 = gd->src_y + gd->active_yoffset;
     int selectbox_button_xsize = gd2->width;
     struct GadgetInfo *gi;
-    char infotext[MAX_OUTPUT_LINESIZE + 1];
     int id = selectbox_info[i].gadget_id;
     int type_id = selectbox_info[i].gadget_type_id;
     int x = SX + ED_SETTINGS_X(selectbox_info[i].x);
@@ -9782,8 +9779,7 @@ static void CreateSelectboxGadgets(void)
     if (selectbox_info[i].text_left != NULL)
       x += getTextWidthForGadget(selectbox_info[i].text_left);
 
-    sprintf(infotext, "%s", selectbox_info[i].infotext);
-    infotext[max_infotext_len] = '\0';
+    snprintf(infotext, sizeof(infotext), "%s", selectbox_info[i].infotext);
 
     gi = CreateGadget(GDI_CUSTOM_ID, id,
 		      GDI_CUSTOM_TYPE_ID, type_id,
@@ -9818,6 +9814,7 @@ static void CreateSelectboxGadgets(void)
 static void CreateTextbuttonGadgets(void)
 {
   int max_infotext_len = getMaxInfoTextLength();
+  char infotext[max_infotext_len + 1];
   int i;
 
   for (i = 0; i < ED_NUM_TEXTBUTTONS; i++)
@@ -9841,7 +9838,6 @@ static void CreateTextbuttonGadgets(void)
     int border_ysize = gd->border_size;
     struct GadgetInfo *gi;
     unsigned int event_mask = GD_EVENT_RELEASED;
-    char infotext[MAX_OUTPUT_LINESIZE + 1];
     int x = SX + ED_SETTINGS_X(textbutton_info[i].x);
     int y = SY + ED_SETTINGS_Y(textbutton_info[i].y);
 
@@ -9851,8 +9847,7 @@ static void CreateTextbuttonGadgets(void)
     if (textbutton_info[i].size == -1)	// dynamically determine size
       textbutton_info[i].size = strlen(textbutton_info[i].text);
 
-    sprintf(infotext, "%s", textbutton_info[i].infotext);
-    infotext[max_infotext_len] = '\0';
+    snprintf(infotext, sizeof(infotext), "%s", textbutton_info[i].infotext);
 
     // determine horizontal position to the right of specified gadget
     if (textbutton_info[i].gadget_id_align != GADGET_ID_NONE)
@@ -11395,7 +11390,7 @@ static void CopyCustomElementPropertiesToEditor(int element)
   // dynamically (re)build selectbox for selecting change page
   for (i = 0; i < element_info[element].num_change_pages; i++)
   {
-    sprintf(options_change_page_strings[i], "%d", i + 1);
+    snprintf(options_change_page_strings[i], sizeof(options_change_page_strings[i]), "%d", i + 1);
 
     options_change_page[i].value = i;
     options_change_page[i].text = options_change_page_strings[i];
@@ -16077,10 +16072,9 @@ static void SetElementIntelliDraw(int x, int y, int dx, int dy, int new_element,
     if (old_element != new_element)
     {
       int max_infotext_len = getMaxInfoTextLength();
-      char infotext[MAX_OUTPUT_LINESIZE + 1];
+      char infotext[max_infotext_len + 1];
 
-      strncpy(infotext, getElementInfoText(new_element), max_infotext_len);
-      infotext[max_infotext_len] = '\0';
+      snprintf(infotext, sizeof(infotext), "%s", getElementInfoText(new_element));
 
       ClearEditorGadgetInfoText();
 
@@ -16859,8 +16853,8 @@ static void CopyBrushExt(int from_x, int from_y, int to_x, int to_y, int button,
     {
       char request[100];
 
-      sprintf(request, "Replace level with %dx%d level sketch from clipboard?",
-	      brush_width, brush_height);
+      snprintf(request, sizeof(request), "Replace level with %dx%d level sketch from clipboard?",
+	       brush_width, brush_height);
 
       if (!Request(request, REQ_ASK))
 	return;
@@ -18978,9 +18972,9 @@ static void HandleControlButtons(struct GadgetInfo *gi)
 	  char level_saved_msg[64];
 
 	  if (leveldir_former->readonly)
-	    sprintf(level_saved_msg, "Level saved as level %d into personal level set!", level_nr);
+	    snprintf(level_saved_msg, sizeof(level_saved_msg), "Level saved as level %d into personal level set!", level_nr);
 	  else
-	    strcpy(level_saved_msg, "Level saved!");
+	    snprintf(level_saved_msg, sizeof(level_saved_msg), "Level saved!");
 
 	  Request(level_saved_msg, REQ_CONFIRM);
 	}
@@ -19409,14 +19403,13 @@ static void ClearEditorGadgetInfoText(void)
 
 void PrintEditorGadgetInfoText(struct GadgetInfo *gi)
 {
-  char infotext[MAX_OUTPUT_LINESIZE + 1];
   int max_infotext_len = getMaxInfoTextLength();
+  char infotext[max_infotext_len + 1];
 
   if (gi == NULL || strlen(gi->info_text) == 0)
     return;
 
-  strncpy(infotext, gi->info_text, max_infotext_len);
-  infotext[max_infotext_len] = '\0';
+  snprintf(infotext, sizeof(infotext), "%s", gi->info_text);
 
   if (gi->custom_id < ED_NUM_CTRL_BUTTONS)
   {
@@ -19427,17 +19420,17 @@ void PrintEditorGadgetInfoText(struct GadgetInfo *gi)
       char shortcut[MAX_OUTPUT_LINESIZE + 1];
 
       if (gi->custom_id == GADGET_ID_SINGLE_ITEMS)
-	sprintf(shortcut, " ('.' or '%c')", key);
+	snprintf(shortcut, sizeof(shortcut), " ('.' or '%c')", key);
       else if (gi->custom_id == GADGET_ID_PICK_ELEMENT)
-	sprintf(shortcut, " ('%c' or 'Ctrl')", key);
+	snprintf(shortcut, sizeof(shortcut), " ('%c' or 'Ctrl')", key);
       else if (gi->custom_id == GADGET_ID_TEST)
-	sprintf(shortcut, " ('Enter' or 'Shift-%c')", key);
+	snprintf(shortcut, sizeof(shortcut), " ('Enter' or 'Shift-%c')", key);
       else if (gi->custom_id == GADGET_ID_UNDO)
-	sprintf(shortcut, " ('%c/Shift-U')", key);
+	snprintf(shortcut, sizeof(shortcut), " ('%c/Shift-U')", key);
       else if (gi->custom_id == GADGET_ID_ZOOM)
-	sprintf(shortcut, " ('%c', '0', '-')", key);
+	snprintf(shortcut, sizeof(shortcut), " ('%c', '0', '-')", key);
       else
-	sprintf(shortcut, " ('%s%c')", (key >= 'A' && key <= 'Z' ? "Shift-" : ""), key);
+	snprintf(shortcut, sizeof(shortcut), " ('%s%c')", (key >= 'A' && key <= 'Z' ? "Shift-" : ""), key);
 
       if (strlen(infotext) + strlen(shortcut) <= max_infotext_len)
 	strcat(infotext, shortcut);
@@ -19479,9 +19472,7 @@ static void HandleDrawingAreaInfo(struct GadgetInfo *gi)
   int max_sy = gi->drawing.area_ysize - 1;
   int actual_drawing_function = drawing_function;
   int max_infotext_len = getMaxInfoTextLength();
-  char infotext[MAX_OUTPUT_LINESIZE + 1];
-
-  infotext[0] = '\0';		// start with empty info text
+  char infotext[max_infotext_len + 1];
 
   // pressed Control key: simulate picking element
   if (GetKeyModState() & (KMOD_Control | KMOD_Meta))
@@ -19569,14 +19560,14 @@ static void HandleDrawingAreaInfo(struct GadgetInfo *gi)
 	}
 
 	if (actual_drawing_function == GADGET_ID_PICK_ELEMENT)
-	  sprintf(infotext, "%s: %d, %d", text, lx, ly);
+	  snprintf(infotext, sizeof(infotext), "%s: %d, %d", text, lx, ly);
 	else
-	  sprintf(infotext, "%s: %d, %d", text, ABS(lx - start_lx) + 1, ABS(ly - start_ly) + 1);
+	  snprintf(infotext, sizeof(infotext), "%s: %d, %d", text, ABS(lx - start_lx) + 1, ABS(ly - start_ly) + 1);
       }
       else if (actual_drawing_function == GADGET_ID_PICK_ELEMENT)
-	strncpy(infotext, getElementInfoText(Tile[lx][ly]), max_infotext_len);
+	snprintf(infotext, sizeof(infotext), "%s", getElementInfoText(Tile[lx][ly]));
       else
-	sprintf(infotext, "Level position: %d, %d", lx, ly);
+	snprintf(infotext, sizeof(infotext), "Level position: %d, %d", lx, ly);
     }
 
     // misuse this function to draw brush cursor, if needed
@@ -19603,29 +19594,27 @@ static void HandleDrawingAreaInfo(struct GadgetInfo *gi)
     int pos = sx * drawingarea_info[type_id].area_ysize + sy;
     int element = drawingarea_info[type_id].value[pos];
 
-    strncpy(infotext, getElementInfoText(element), max_infotext_len);
+    snprintf(infotext, sizeof(infotext), "%s", getElementInfoText(element));
   }
   else
   {
     if (id == GADGET_ID_CUSTOM_CONTENT)
-      sprintf(infotext, "custom element content position: %d, %d", sx, sy);
+      snprintf(infotext, sizeof(infotext), "custom element content position: %d, %d", sx, sy);
     else if (id == GADGET_ID_GROUP_CONTENT)
-      sprintf(infotext, "group element position: %d", sx + 1);
+      snprintf(infotext, sizeof(infotext), "group element position: %d", sx + 1);
     else if (id >= GADGET_ID_YAMYAM_CONTENT_0 &&
 	     id <= GADGET_ID_YAMYAM_CONTENT_7)
-      sprintf(infotext, "content area %d position: %d, %d",
+      snprintf(infotext, sizeof(infotext), "content area %d position: %d, %d",
 	      id - GADGET_ID_YAMYAM_CONTENT_0 + 1, sx, sy);
     else if (id >= GADGET_ID_MAGIC_BALL_CONTENT_0 &&
 	     id <= GADGET_ID_MAGIC_BALL_CONTENT_7)
-      sprintf(infotext, "content area %d position: %d, %d",
+      snprintf(infotext, sizeof(infotext), "content area %d position: %d, %d",
 	      id - GADGET_ID_MAGIC_BALL_CONTENT_0 + 1, sx, sy);
     else if (id == GADGET_ID_ANDROID_CONTENT)
-      sprintf(infotext, "android element position: %d", sx + 1);
+      snprintf(infotext, sizeof(infotext), "android element position: %d", sx + 1);
     else if (drawingarea_info[type_id].infotext != NULL)
-      strcpy(infotext, drawingarea_info[type_id].infotext);
+      snprintf(infotext, sizeof(infotext), "%s", drawingarea_info[type_id].infotext);
   }
-
-  infotext[max_infotext_len] = '\0';
 
   if (strlen(infotext) > 0)
     DrawTextS(INFOTEXT_XPOS - SX, INFOTEXT_YPOS - SY, INFOTEXT_FONT, infotext);
