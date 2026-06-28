@@ -6862,10 +6862,21 @@ void OpenAll(void)
 
 static boolean WaitForApiThreads(void)
 {
+  static boolean waiting = FALSE;
   DelayCounter thread_delay = { 10000 };
 
   if (program.api_thread_count == 0)
     return TRUE;
+
+  // prevent waiting in endless loop (may happen by CheckQuitEvent() in DrawInitAnim())
+  if (waiting)
+  {
+    Error("already waiting for threads - ABORT");
+
+    return FALSE;
+  }
+
+  waiting = TRUE;
 
   // deactivate global animations (not accessible in game state "loading")
   setup.global_animations = FALSE;
@@ -6889,6 +6900,8 @@ static boolean WaitForApiThreads(void)
 
     Delay(20);
   }
+
+  waiting = FALSE;
 
   return TRUE;
 }
