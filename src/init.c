@@ -139,7 +139,6 @@ static void SetLoadingBackgroundImage(void)
 
 static void DrawInitAnim(boolean only_when_loading)
 {
-  struct GraphicInfo *graphic_info_last = graphic_info;
   int graphic = (game_status_last_screen == -1    ? INITIAL_IMG_GLOBAL_BUSY_INITIAL :
 		 game_status == GAME_MODE_LOADING ? INITIAL_IMG_GLOBAL_BUSY :
 		 INITIAL_IMG_GLOBAL_BUSY_PLAYFIELD);
@@ -172,10 +171,14 @@ static void DrawInitAnim(boolean only_when_loading)
   x = (game_status == GAME_MODE_LOADING ? 0 : SX) + ALIGNED_TEXT_XPOS(busy);
   y = (game_status == GAME_MODE_LOADING ? 0 : SY) + ALIGNED_TEXT_YPOS(busy);
 
-  graphic_info = image_initial;
-
   if (sync_frame % image_initial[graphic].anim_delay == 0)
   {
+    // save previous, complete "graphic_info" structure
+    struct GraphicInfo *graphic_info_last = graphic_info;
+
+    // use static, initial images in getGraphicAnimationFrame() and getFixedGraphicSource()
+    graphic_info = image_initial;
+
     Bitmap *src_bitmap;
     int src_x, src_y;
     int width = graphic_info[graphic].width;
@@ -187,10 +190,13 @@ static void DrawInitAnim(boolean only_when_loading)
     getFixedGraphicSource(graphic, frame, &src_bitmap, &src_x, &src_y);
     BlitBitmapMasked(src_bitmap, drawto, src_x, src_y, width, height, x, y);
 
+    // restore previous, complete "graphic_info" structure
+    graphic_info = graphic_info_last;
+
+    // blitting to window forces screen redraw, which may need complete "graphic_info" again
+    // (to draw global border over final screen buffer, for example)
     BlitBitmap(drawto, window, x, y, width, height, x, y);
   }
-
-  graphic_info = graphic_info_last;
 
   FrameCounter++;
 }
