@@ -1233,6 +1233,7 @@ declare -a CONFIG_LIST=\
     "mode.debug"		\
     "mode.test"			\
     "edition.basename"		\
+    "edition.upload_subdir"	\
     "edition.with_src"		\
     "edition.with_txt"		\
 )
@@ -1557,7 +1558,13 @@ else
     fail "Unknown platform '$PLATFORM' -- this should not happen. :-("
 fi
 
-UPLOAD_SUBDIR="$PLATFORM/$PROGRAM_BASENAME"
+UPLOAD_PROGRAM_SUBDIR=$PROGRAM_BASENAME
+
+if [ "${CONFIG["edition.upload_subdir"]}" != "" ]; then
+    UPLOAD_PROGRAM_SUBDIR=${CONFIG["edition.upload_subdir"]}
+fi
+
+UPLOAD_SUBDIR="$PLATFORM/$UPLOAD_PROGRAM_SUBDIR"
 
 if [ "$ACTION" = "build" ]; then
     build
