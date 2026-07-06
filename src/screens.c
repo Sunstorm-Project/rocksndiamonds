@@ -56,13 +56,13 @@
 #define SETUP_MODE_INPUT			7
 #define SETUP_MODE_TOUCH			8
 #define SETUP_MODE_SHORTCUTS			9
-#define SETUP_MODE_SHORTCUTS_1			10
-#define SETUP_MODE_SHORTCUTS_2			11
-#define SETUP_MODE_SHORTCUTS_3			12
-#define SETUP_MODE_SHORTCUTS_4			13
-#define SETUP_MODE_SHORTCUTS_5			14
-#define SETUP_MODE_SHORTCUTS_6			15
-#define SETUP_MODE_SHORTCUTS_7			16
+#define SETUP_MODE_SHORTCUTS_VARIOUS		10
+#define SETUP_MODE_SHORTCUTS_FOCUS		11
+#define SETUP_MODE_SHORTCUTS_TAPE		12
+#define SETUP_MODE_SHORTCUTS_SOUND		13
+#define SETUP_MODE_SHORTCUTS_SNAP		14
+#define SETUP_MODE_SHORTCUTS_SPEED		15
+#define SETUP_MODE_SHORTCUTS_ENGINE		16
 
 // sub-screens on the setup screen (generic)
 #define SETUP_MODE_CHOOSE_ARTWORK		17
@@ -102,8 +102,14 @@
 
 #define MAX_MENU_MODES				MAX(MAX_INFO_MODES, MAX_SETUP_MODES)
 
+#define SETUP_MODE_MENU_FIRST			SETUP_MODE_MAIN
+#define SETUP_MODE_MENU_LAST			SETUP_MODE_SHORTCUTS_ENGINE
+
 #define SETUP_MODE_CHOOSE_FIRST			SETUP_MODE_CHOOSE_SCORES_TYPE
 #define SETUP_MODE_CHOOSE_LAST			SETUP_MODE_CHOOSE_GRID_YSIZE_1
+
+#define SETUP_MODE_CHOOSE_ARTWORK_FIRST		SETUP_MODE_CHOOSE_GRAPHICS
+#define SETUP_MODE_CHOOSE_ARTWORK_LAST		SETUP_MODE_CHOOSE_MUSIC
 
 #define IS_SETUP_MODE_CHOOSE(x)			((x) >= SETUP_MODE_CHOOSE_FIRST &&	\
 						 (x) <= SETUP_MODE_CHOOSE_LAST)
@@ -792,10 +798,10 @@ static int align_yoffset = 0;
 				 (i) <= INFO_MODE_STORY ? (i) :			\
 				 INFO_MODE_MAIN)
 
-#define DRAW_MODE_SETUP(i)	((i) >= SETUP_MODE_MAIN &&			\
-				 (i) <= SETUP_MODE_SHORTCUTS_7 ? (i) :		\
-				 (i) >= SETUP_MODE_CHOOSE_GRAPHICS &&		\
-				 (i) <= SETUP_MODE_CHOOSE_MUSIC ?		\
+#define DRAW_MODE_SETUP(i)	((i) >= SETUP_MODE_MENU_FIRST &&		\
+				 (i) <= SETUP_MODE_MENU_LAST ? (i) :		\
+				 (i) >= SETUP_MODE_CHOOSE_ARTWORK_FIRST &&	\
+				 (i) <= SETUP_MODE_CHOOSE_ARTWORK_LAST ?	\
 				 SETUP_MODE_CHOOSE_ARTWORK :			\
 				 SETUP_MODE_CHOOSE_OTHER)
 
@@ -8636,51 +8642,51 @@ static void execSetupShortcuts(void)
   DrawSetupScreen();
 }
 
-static void execSetupShortcuts1(void)
+static void execSetupShortcutsVarious(void)
 {
-  setup_mode = SETUP_MODE_SHORTCUTS_1;
+  setup_mode = SETUP_MODE_SHORTCUTS_VARIOUS;
 
   DrawSetupScreen();
 }
 
-static void execSetupShortcuts2(void)
+static void execSetupShortcutsFocus(void)
 {
-  setup_mode = SETUP_MODE_SHORTCUTS_2;
+  setup_mode = SETUP_MODE_SHORTCUTS_FOCUS;
 
   DrawSetupScreen();
 }
 
-static void execSetupShortcuts3(void)
+static void execSetupShortcutsTape(void)
 {
-  setup_mode = SETUP_MODE_SHORTCUTS_3;
+  setup_mode = SETUP_MODE_SHORTCUTS_TAPE;
 
   DrawSetupScreen();
 }
 
-static void execSetupShortcuts4(void)
+static void execSetupShortcutsSound(void)
 {
-  setup_mode = SETUP_MODE_SHORTCUTS_4;
+  setup_mode = SETUP_MODE_SHORTCUTS_SOUND;
 
   DrawSetupScreen();
 }
 
-static void execSetupShortcuts5(void)
+static void execSetupShortcutsSnap(void)
 {
-  setup_mode = SETUP_MODE_SHORTCUTS_5;
+  setup_mode = SETUP_MODE_SHORTCUTS_SNAP;
 
   DrawSetupScreen();
 }
 
-static void execSetupShortcuts6(void)
+static void execSetupShortcutsSpeed(void)
 {
-  setup_mode = SETUP_MODE_SHORTCUTS_6;
+  setup_mode = SETUP_MODE_SHORTCUTS_SPEED;
 
   DrawSetupScreen();
 }
 
-static void execSetupShortcuts7(void)
+static void execSetupShortcutsEngine(void)
 {
-  setup_mode = SETUP_MODE_SHORTCUTS_7;
+  setup_mode = SETUP_MODE_SHORTCUTS_ENGINE;
 
   DrawSetupScreen();
 }
@@ -8939,13 +8945,13 @@ static struct
   { &setup.internal.menu_exit,			execExitSetup			},
   { &setup.internal.menu_save_and_exit,		execSaveAndExitSetup		},
 
-  { &setup.internal.menu_shortcuts_various,	execSetupShortcuts1		},
-  { &setup.internal.menu_shortcuts_focus,	execSetupShortcuts2		},
-  { &setup.internal.menu_shortcuts_tape,	execSetupShortcuts3		},
-  { &setup.internal.menu_shortcuts_sound,	execSetupShortcuts4		},
-  { &setup.internal.menu_shortcuts_snap,	execSetupShortcuts5		},
-  { &setup.internal.menu_shortcuts_speed,	execSetupShortcuts6		},
-  { &setup.internal.menu_shortcuts_engine,	execSetupShortcuts7		},
+  { &setup.internal.menu_shortcuts_various,	execSetupShortcutsVarious	},
+  { &setup.internal.menu_shortcuts_focus,	execSetupShortcutsFocus		},
+  { &setup.internal.menu_shortcuts_tape,	execSetupShortcutsTape		},
+  { &setup.internal.menu_shortcuts_sound,	execSetupShortcutsSound		},
+  { &setup.internal.menu_shortcuts_snap,	execSetupShortcutsSnap		},
+  { &setup.internal.menu_shortcuts_speed,	execSetupShortcutsSpeed		},
+  { &setup.internal.menu_shortcuts_engine,	execSetupShortcutsEngine	},
 
   { &setup.internal.info_title,			execInfoTitleScreen		},
   { &setup.internal.info_elements,		execInfoElements		},
@@ -9285,20 +9291,20 @@ static struct TokenInfo setup_info_touch_wipe_gestures[] =
 
 static struct TokenInfo setup_info_shortcuts[] =
 {
-  { TYPE_ENTER_MENU,	execSetupShortcuts1,		"Various Keys"			},
-  { TYPE_ENTER_MENU,	execSetupShortcuts2,		"Player Focus"			},
-  { TYPE_ENTER_MENU,	execSetupShortcuts3,		"Tape Buttons"			},
-  { TYPE_ENTER_MENU,	execSetupShortcuts4,		"Sound & Music"			},
-  { TYPE_ENTER_MENU,	execSetupShortcuts5,		"TAS Snap Keys"			},
-  { TYPE_ENTER_MENU,	execSetupShortcuts6,		"Speed Keys"			},
-  { TYPE_ENTER_MENU,	execSetupShortcuts7,		"Engine Keys"			},
+  { TYPE_ENTER_MENU,	execSetupShortcutsVarious,	"Various Keys"			},
+  { TYPE_ENTER_MENU,	execSetupShortcutsFocus,	"Player Focus"			},
+  { TYPE_ENTER_MENU,	execSetupShortcutsTape,		"Tape Buttons"			},
+  { TYPE_ENTER_MENU,	execSetupShortcutsSound,	"Sound & Music"			},
+  { TYPE_ENTER_MENU,	execSetupShortcutsSnap,		"TAS Snap Keys"			},
+  { TYPE_ENTER_MENU,	execSetupShortcutsSpeed,	"Speed Keys"			},
+  { TYPE_ENTER_MENU,	execSetupShortcutsEngine,	"Engine Keys"			},
   { TYPE_EMPTY,		NULL,				""				},
   { TYPE_LEAVE_MENU,	execSetupMain, 			"Back"				},
 
   { 0,			NULL,				NULL				}
 };
 
-static struct TokenInfo setup_info_shortcuts_1[] =
+static struct TokenInfo setup_info_shortcuts_various[] =
 {
   { TYPE_KEYTEXT,	NULL,				"Quick Save Game to Tape:"	},
   { TYPE_KEY,		&setup.shortcut.save_game,	""				},
@@ -9319,7 +9325,7 @@ static struct TokenInfo setup_info_shortcuts_1[] =
   { 0,			NULL,				NULL				}
 };
 
-static struct TokenInfo setup_info_shortcuts_2[] =
+static struct TokenInfo setup_info_shortcuts_focus[] =
 {
   { TYPE_KEYTEXT,	NULL,				"Set Focus to Player 1:"	},
   { TYPE_KEY,		&setup.shortcut.focus_player[0], ""				},
@@ -9337,7 +9343,7 @@ static struct TokenInfo setup_info_shortcuts_2[] =
   { 0,			NULL,				NULL				}
 };
 
-static struct TokenInfo setup_info_shortcuts_3[] =
+static struct TokenInfo setup_info_shortcuts_tape[] =
 {
   { TYPE_KEYTEXT,	NULL,				"Eject Tape:"			},
   { TYPE_KEY,		&setup.shortcut.tape_eject,	""				},
@@ -9357,7 +9363,7 @@ static struct TokenInfo setup_info_shortcuts_3[] =
   { 0,			NULL,				NULL				}
 };
 
-static struct TokenInfo setup_info_shortcuts_4[] =
+static struct TokenInfo setup_info_shortcuts_sound[] =
 {
   { TYPE_KEYTEXT,	NULL,				"Toggle Sound Effects (Normal):" },
   { TYPE_KEY,		&setup.shortcut.sound_simple,	""				},
@@ -9371,7 +9377,7 @@ static struct TokenInfo setup_info_shortcuts_4[] =
   { 0,			NULL,				NULL				}
 };
 
-static struct TokenInfo setup_info_shortcuts_5[] =
+static struct TokenInfo setup_info_shortcuts_snap[] =
 {
   { TYPE_KEYTEXT,	NULL,				"Snap Left:"			},
   { TYPE_KEY,		&setup.shortcut.snap_left,	""				},
@@ -9387,7 +9393,7 @@ static struct TokenInfo setup_info_shortcuts_5[] =
   { 0,			NULL,				NULL				}
 };
 
-static struct TokenInfo setup_info_shortcuts_6[] =
+static struct TokenInfo setup_info_shortcuts_speed[] =
 {
   { TYPE_KEYTEXT,	NULL,				"Fast Playing Speed:"		},
   { TYPE_KEY,		&setup.shortcut.speed_fast,	""				},
@@ -9399,7 +9405,7 @@ static struct TokenInfo setup_info_shortcuts_6[] =
   { 0,			NULL,				NULL				}
 };
 
-static struct TokenInfo setup_info_shortcuts_7[] =
+static struct TokenInfo setup_info_shortcuts_engine[] =
 {
   { TYPE_KEYTEXT,	NULL,				"Boulder Dash Suicide Key:"	},
   { TYPE_KEY,		&setup.shortcut.suicide,	""				},
@@ -9806,39 +9812,39 @@ static void DrawSetupScreen_Generic(void)
     setup_info = setup_info_shortcuts;
     title_string = STR_SETUP_SHORTCUTS;
   }
-  else if (setup_mode == SETUP_MODE_SHORTCUTS_1)
+  else if (setup_mode == SETUP_MODE_SHORTCUTS_VARIOUS)
   {
-    setup_info = setup_info_shortcuts_1;
+    setup_info = setup_info_shortcuts_various;
     title_string = STR_SETUP_SHORTCUTS;
   }
-  else if (setup_mode == SETUP_MODE_SHORTCUTS_2)
+  else if (setup_mode == SETUP_MODE_SHORTCUTS_FOCUS)
   {
-    setup_info = setup_info_shortcuts_2;
+    setup_info = setup_info_shortcuts_focus;
     title_string = STR_SETUP_SHORTCUTS;
   }
-  else if (setup_mode == SETUP_MODE_SHORTCUTS_3)
+  else if (setup_mode == SETUP_MODE_SHORTCUTS_TAPE)
   {
-    setup_info = setup_info_shortcuts_3;
+    setup_info = setup_info_shortcuts_tape;
     title_string = STR_SETUP_SHORTCUTS;
   }
-  else if (setup_mode == SETUP_MODE_SHORTCUTS_4)
+  else if (setup_mode == SETUP_MODE_SHORTCUTS_SOUND)
   {
-    setup_info = setup_info_shortcuts_4;
+    setup_info = setup_info_shortcuts_sound;
     title_string = STR_SETUP_SHORTCUTS;
   }
-  else if (setup_mode == SETUP_MODE_SHORTCUTS_5)
+  else if (setup_mode == SETUP_MODE_SHORTCUTS_SNAP)
   {
-    setup_info = setup_info_shortcuts_5;
+    setup_info = setup_info_shortcuts_snap;
     title_string = STR_SETUP_SHORTCUTS;
   }
-  else if (setup_mode == SETUP_MODE_SHORTCUTS_6)
+  else if (setup_mode == SETUP_MODE_SHORTCUTS_SPEED)
   {
-    setup_info = setup_info_shortcuts_6;
+    setup_info = setup_info_shortcuts_speed;
     title_string = STR_SETUP_SHORTCUTS;
   }
-  else if (setup_mode == SETUP_MODE_SHORTCUTS_7)
+  else if (setup_mode == SETUP_MODE_SHORTCUTS_ENGINE)
   {
-    setup_info = setup_info_shortcuts_7;
+    setup_info = setup_info_shortcuts_engine;
     title_string = STR_SETUP_SHORTCUTS;
   }
 
