@@ -12323,6 +12323,7 @@ static struct TokenInfo internal_setup_tokens[] =
   { TYPE_BOOLEAN,	&setup.internal.menu_exit,		"menu_exit"			},
   { TYPE_BOOLEAN,	&setup.internal.menu_save_and_exit,	"menu_save_and_exit"		},
   { TYPE_BOOLEAN,	&setup.internal.menu_shortcuts_various,	"menu_shortcuts_various"	},
+  { TYPE_BOOLEAN,	&setup.internal.menu_shortcuts_snapshot,"menu_shortcuts_snapshot"	},
   { TYPE_BOOLEAN,	&setup.internal.menu_shortcuts_focus,	"menu_shortcuts_focus"		},
   { TYPE_BOOLEAN,	&setup.internal.menu_shortcuts_tape,	"menu_shortcuts_tape"		},
   { TYPE_BOOLEAN,	&setup.internal.menu_shortcuts_sound,	"menu_shortcuts_sound"		},

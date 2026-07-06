@@ -57,48 +57,49 @@
 #define SETUP_MODE_TOUCH			8
 #define SETUP_MODE_SHORTCUTS			9
 #define SETUP_MODE_SHORTCUTS_VARIOUS		10
-#define SETUP_MODE_SHORTCUTS_FOCUS		11
-#define SETUP_MODE_SHORTCUTS_TAPE		12
-#define SETUP_MODE_SHORTCUTS_SOUND		13
-#define SETUP_MODE_SHORTCUTS_SNAP		14
-#define SETUP_MODE_SHORTCUTS_SPEED		15
-#define SETUP_MODE_SHORTCUTS_ENGINE		16
+#define SETUP_MODE_SHORTCUTS_SNAPSHOT		11
+#define SETUP_MODE_SHORTCUTS_FOCUS		12
+#define SETUP_MODE_SHORTCUTS_TAPE		13
+#define SETUP_MODE_SHORTCUTS_SOUND		14
+#define SETUP_MODE_SHORTCUTS_SNAP		15
+#define SETUP_MODE_SHORTCUTS_SPEED		16
+#define SETUP_MODE_SHORTCUTS_ENGINE		17
 
 // sub-screens on the setup screen (generic)
-#define SETUP_MODE_CHOOSE_ARTWORK		17
-#define SETUP_MODE_CHOOSE_OTHER			18
+#define SETUP_MODE_CHOOSE_ARTWORK		18
+#define SETUP_MODE_CHOOSE_OTHER			19
 
 // sub-screens on the setup screen (specific)
-#define SETUP_MODE_CHOOSE_SCORES_TYPE		19
-#define SETUP_MODE_CHOOSE_GAME_SPEED		20
-#define SETUP_MODE_CHOOSE_SCROLL_DELAY		21
-#define SETUP_MODE_CHOOSE_SNAPSHOT_MODE		22
-#define SETUP_MODE_CHOOSE_GAME_ENGINE_TYPE	23
-#define SETUP_MODE_CHOOSE_BD_PALETTE_C64	24
-#define SETUP_MODE_CHOOSE_BD_PALETTE_C64DTV	25
-#define SETUP_MODE_CHOOSE_BD_PALETTE_ATARI	26
-#define SETUP_MODE_CHOOSE_BD_COLOR_TYPE		27
-#define SETUP_MODE_CHOOSE_WINDOW_SIZE		28
-#define SETUP_MODE_CHOOSE_SCALING_TYPE		29
-#define SETUP_MODE_CHOOSE_RENDERING		30
-#define SETUP_MODE_CHOOSE_VSYNC			31
-#define SETUP_MODE_CHOOSE_GRAPHICS		32
-#define SETUP_MODE_CHOOSE_SOUNDS		33
-#define SETUP_MODE_CHOOSE_MUSIC			34
-#define SETUP_MODE_CHOOSE_VOLUME_SIMPLE		35
-#define SETUP_MODE_CHOOSE_VOLUME_LOOPS		36
-#define SETUP_MODE_CHOOSE_VOLUME_MUSIC		37
-#define SETUP_MODE_CHOOSE_TOUCH_CONTROL		38
-#define SETUP_MODE_CHOOSE_MOVE_DISTANCE		39
-#define SETUP_MODE_CHOOSE_DROP_DISTANCE		40
-#define SETUP_MODE_CHOOSE_TRANSPARENCY		41
-#define SETUP_MODE_CHOOSE_GRID_XSIZE_0		42
-#define SETUP_MODE_CHOOSE_GRID_YSIZE_0		43
-#define SETUP_MODE_CHOOSE_GRID_XSIZE_1		44
-#define SETUP_MODE_CHOOSE_GRID_YSIZE_1		45
-#define SETUP_MODE_CONFIG_VIRT_BUTTONS		46
+#define SETUP_MODE_CHOOSE_SCORES_TYPE		20
+#define SETUP_MODE_CHOOSE_GAME_SPEED		21
+#define SETUP_MODE_CHOOSE_SCROLL_DELAY		22
+#define SETUP_MODE_CHOOSE_SNAPSHOT_MODE		23
+#define SETUP_MODE_CHOOSE_GAME_ENGINE_TYPE	24
+#define SETUP_MODE_CHOOSE_BD_PALETTE_C64	25
+#define SETUP_MODE_CHOOSE_BD_PALETTE_C64DTV	26
+#define SETUP_MODE_CHOOSE_BD_PALETTE_ATARI	27
+#define SETUP_MODE_CHOOSE_BD_COLOR_TYPE		28
+#define SETUP_MODE_CHOOSE_WINDOW_SIZE		29
+#define SETUP_MODE_CHOOSE_SCALING_TYPE		30
+#define SETUP_MODE_CHOOSE_RENDERING		31
+#define SETUP_MODE_CHOOSE_VSYNC			32
+#define SETUP_MODE_CHOOSE_GRAPHICS		33
+#define SETUP_MODE_CHOOSE_SOUNDS		34
+#define SETUP_MODE_CHOOSE_MUSIC			35
+#define SETUP_MODE_CHOOSE_VOLUME_SIMPLE		36
+#define SETUP_MODE_CHOOSE_VOLUME_LOOPS		37
+#define SETUP_MODE_CHOOSE_VOLUME_MUSIC		38
+#define SETUP_MODE_CHOOSE_TOUCH_CONTROL		39
+#define SETUP_MODE_CHOOSE_MOVE_DISTANCE		40
+#define SETUP_MODE_CHOOSE_DROP_DISTANCE		41
+#define SETUP_MODE_CHOOSE_TRANSPARENCY		42
+#define SETUP_MODE_CHOOSE_GRID_XSIZE_0		43
+#define SETUP_MODE_CHOOSE_GRID_YSIZE_0		44
+#define SETUP_MODE_CHOOSE_GRID_XSIZE_1		45
+#define SETUP_MODE_CHOOSE_GRID_YSIZE_1		46
+#define SETUP_MODE_CONFIG_VIRT_BUTTONS		47
 
-#define MAX_SETUP_MODES				47
+#define MAX_SETUP_MODES				48
 
 #define MAX_MENU_MODES				MAX(MAX_INFO_MODES, MAX_SETUP_MODES)
 
@@ -8649,6 +8650,13 @@ static void execSetupShortcutsVarious(void)
   DrawSetupScreen();
 }
 
+static void execSetupShortcutsSnapshot(void)
+{
+  setup_mode = SETUP_MODE_SHORTCUTS_SNAPSHOT;
+
+  DrawSetupScreen();
+}
+
 static void execSetupShortcutsFocus(void)
 {
   setup_mode = SETUP_MODE_SHORTCUTS_FOCUS;
@@ -8946,6 +8954,7 @@ static struct
   { &setup.internal.menu_save_and_exit,		execSaveAndExitSetup		},
 
   { &setup.internal.menu_shortcuts_various,	execSetupShortcutsVarious	},
+  { &setup.internal.menu_shortcuts_snapshot,	execSetupShortcutsSnapshot	},
   { &setup.internal.menu_shortcuts_focus,	execSetupShortcutsFocus		},
   { &setup.internal.menu_shortcuts_tape,	execSetupShortcutsTape		},
   { &setup.internal.menu_shortcuts_sound,	execSetupShortcutsSound		},
@@ -9292,6 +9301,7 @@ static struct TokenInfo setup_info_touch_wipe_gestures[] =
 static struct TokenInfo setup_info_shortcuts[] =
 {
   { TYPE_ENTER_MENU,	execSetupShortcutsVarious,	"Various Keys"			},
+  { TYPE_ENTER_MENU,	execSetupShortcutsSnapshot,	"Snapshot Keys"			},
   { TYPE_ENTER_MENU,	execSetupShortcutsFocus,	"Player Focus"			},
   { TYPE_ENTER_MENU,	execSetupShortcutsTape,		"Tape Buttons"			},
   { TYPE_ENTER_MENU,	execSetupShortcutsSound,	"Sound & Music"			},
@@ -9306,10 +9316,6 @@ static struct TokenInfo setup_info_shortcuts[] =
 
 static struct TokenInfo setup_info_shortcuts_various[] =
 {
-  { TYPE_KEYTEXT,	NULL,				"Quick Save Game to Tape:"	},
-  { TYPE_KEY,		&setup.shortcut.save_game,	""				},
-  { TYPE_KEYTEXT,	NULL,				"Quick Load Game from Tape:"	},
-  { TYPE_KEY,		&setup.shortcut.load_game,	""				},
   { TYPE_KEYTEXT,	NULL,				"Restart Game:"			},
   { TYPE_KEY,		&setup.shortcut.restart_game,	""				},
   { TYPE_KEYTEXT,	NULL,				"Replay & Pause Before End:"	},
@@ -9320,6 +9326,17 @@ static struct TokenInfo setup_info_shortcuts_various[] =
   { TYPE_YES_NO,	&setup.ask_on_escape,		"Ask on 'Esc' Key:"		},
   { TYPE_YES_NO, &setup.ask_on_escape_editor,		"Ask on 'Esc' Key (Editor):"	},
   { TYPE_EMPTY,		NULL,				""				},
+  { TYPE_LEAVE_MENU,	execSetupShortcuts,		"Back"				},
+
+  { 0,			NULL,				NULL				}
+};
+
+static struct TokenInfo setup_info_shortcuts_snapshot[] =
+{
+  { TYPE_KEYTEXT,	NULL,				"Quick Save Game to Tape:"	},
+  { TYPE_KEY,		&setup.shortcut.save_game,	""				},
+  { TYPE_KEYTEXT,	NULL,				"Quick Load Game from Tape:"	},
+  { TYPE_KEY,		&setup.shortcut.load_game,	""				},
   { TYPE_LEAVE_MENU,	execSetupShortcuts,		"Back"				},
 
   { 0,			NULL,				NULL				}
@@ -9815,6 +9832,11 @@ static void DrawSetupScreen_Generic(void)
   else if (setup_mode == SETUP_MODE_SHORTCUTS_VARIOUS)
   {
     setup_info = setup_info_shortcuts_various;
+    title_string = STR_SETUP_SHORTCUTS;
+  }
+  else if (setup_mode == SETUP_MODE_SHORTCUTS_SNAPSHOT)
+  {
+    setup_info = setup_info_shortcuts_snapshot;
     title_string = STR_SETUP_SHORTCUTS;
   }
   else if (setup_mode == SETUP_MODE_SHORTCUTS_FOCUS)

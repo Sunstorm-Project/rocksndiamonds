@@ -9688,6 +9688,8 @@ struct ConfigInfo image_config[] =
   { "menu.draw_yoffset.SETUP[SHORTCUTS]",		"0"				},
   { "menu.draw_xoffset.SETUP[SHORTCUTS_VARIOUS]",	"0"				},
   { "menu.draw_yoffset.SETUP[SHORTCUTS_VARIOUS]",	"0"				},
+  { "menu.draw_xoffset.SETUP[SHORTCUTS_SNAPSHOT]",	"0"				},
+  { "menu.draw_yoffset.SETUP[SHORTCUTS_SNAPSHOT]",	"0"				},
   { "menu.draw_xoffset.SETUP[SHORTCUTS_FOCUS]",		"0"				},
   { "menu.draw_yoffset.SETUP[SHORTCUTS_FOCUS]",		"0"				},
   { "menu.draw_xoffset.SETUP[SHORTCUTS_TAPE]",		"0"				},

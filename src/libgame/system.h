@@ -1559,6 +1559,7 @@ struct SetupInternalInfo
   boolean menu_save_and_exit;
 
   boolean menu_shortcuts_various;
+  boolean menu_shortcuts_snapshot;
   boolean menu_shortcuts_focus;
   boolean menu_shortcuts_tape;
   boolean menu_shortcuts_sound;
