@@ -9320,7 +9320,7 @@ static struct TokenInfo setup_info_shortcuts_various[] =
   { TYPE_KEY,		&setup.shortcut.restart_game,	""				},
   { TYPE_KEYTEXT,	NULL,				"Replay & Pause Before End:"	},
   { TYPE_KEY,		&setup.shortcut.pause_before_end, ""				},
-  { TYPE_KEYTEXT,	NULL,				"Start Game & Toggle Pause:"	},
+  { TYPE_KEYTEXT,	NULL,				"Start Game / Toggle Pause:"	},
   { TYPE_KEY,		&setup.shortcut.toggle_pause,	""				},
   { TYPE_EMPTY,		NULL,				""				},
   { TYPE_YES_NO,	&setup.ask_on_escape,		"Ask on 'Esc' Key:"		},
