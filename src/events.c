@@ -45,6 +45,8 @@ static boolean is_global_anim_event = FALSE;
 
 static boolean quick_save_requested = FALSE;
 static boolean quick_load_requested = FALSE;
+static boolean quick_undo_requested = FALSE;
+static boolean quick_redo_requested = FALSE;
 
 
 // forward declarations for internal use
@@ -2548,6 +2550,10 @@ void HandleKey(Key key, int key_status)
       quick_save_requested = TRUE;
     else if (key == setup.shortcut.load_game)
       quick_load_requested = TRUE;
+    else if (key == setup.shortcut.undo_game)
+      quick_undo_requested = TRUE;
+    else if (key == setup.shortcut.redo_game)
+      quick_redo_requested = TRUE;
     else if (key == setup.shortcut.restart_game)
       TapeRestartGame();
     else if (key == setup.shortcut.pause_before_end)
@@ -2784,6 +2790,18 @@ void HandleEventActions(void)
   {
     TapeQuickLoad();
     quick_load_requested = FALSE;
+  }
+
+  // same for undo/redo
+  if (quick_undo_requested)
+  {
+    GameUndo();
+    quick_undo_requested = FALSE;
+  }
+  if (quick_redo_requested)
+  {
+    GameRedo();
+    quick_redo_requested = FALSE;
   }
 
   // if (button_status && game_status != GAME_MODE_PLAYING)

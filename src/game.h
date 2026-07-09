@@ -564,4 +564,7 @@ void RedrawGameButtonsOnTape(void);
 
 void HandleSoundButtonKeys(Key);
 
+void GameUndo(void);
+void GameRedo(void);
+
 #endif

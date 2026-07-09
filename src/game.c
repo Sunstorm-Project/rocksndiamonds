@@ -18258,6 +18258,22 @@ static void GameRedoSteps(int steps)
   GameUndoRedoExt();
 }
 
+void GameUndo(void)
+{
+  if (game_status != GAME_MODE_PLAYING)
+    return;
+
+  GameUndoSteps(1);
+}
+
+void GameRedo(void)
+{
+  if (game_status != GAME_MODE_PLAYING)
+    return;
+
+  GameRedoSteps(1);
+}
+
 static void HandleGameButtonsExt(int id, int button)
 {
   int steps = BUTTON_STEPSIZE(button);

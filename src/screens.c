@@ -9337,6 +9337,10 @@ static struct TokenInfo setup_info_shortcuts_snapshot[] =
   { TYPE_KEY,		&setup.shortcut.save_game,	""				},
   { TYPE_KEYTEXT,	NULL,				"Quick Load Game from Tape:"	},
   { TYPE_KEY,		&setup.shortcut.load_game,	""				},
+  { TYPE_KEYTEXT,	NULL,				"Undo Game Step:"		},
+  { TYPE_KEY,		&setup.shortcut.undo_game,	""				},
+  { TYPE_KEYTEXT,	NULL,				"Redo Game Step:"		},
+  { TYPE_KEY,		&setup.shortcut.redo_game,	""				},
   { TYPE_LEAVE_MENU,	execSetupShortcuts,		"Back"				},
 
   { 0,			NULL,				NULL				}

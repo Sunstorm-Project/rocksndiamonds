@@ -174,6 +174,8 @@
 // default shortcut keys
 #define DEFAULT_KEY_SAVE_GAME		KSYM_F1
 #define DEFAULT_KEY_LOAD_GAME		KSYM_F2
+#define DEFAULT_KEY_UNDO_GAME		KSYM_UNDEFINED
+#define DEFAULT_KEY_REDO_GAME		KSYM_UNDEFINED
 #define DEFAULT_KEY_RESTART_GAME	KSYM_F3
 #define DEFAULT_KEY_PAUSE_BEFORE_END	KSYM_F4
 #define DEFAULT_KEY_TOGGLE_PAUSE	KSYM_space
@@ -1484,6 +1486,9 @@ struct SetupShortcutInfo
 {
   Key save_game;
   Key load_game;
+  Key undo_game;
+  Key redo_game;
+
   Key restart_game;
   Key pause_before_end;
   Key toggle_pause;
