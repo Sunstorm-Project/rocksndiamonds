@@ -18260,7 +18260,6 @@ static void GameRedoSteps(int steps)
 
 static void HandleGameButtonsExt(int id, int button)
 {
-  static boolean game_undo_executed = FALSE;
   int steps = BUTTON_STEPSIZE(button);
   boolean handle_game_buttons =
     (game_status == GAME_MODE_PLAYING ||
@@ -18294,8 +18293,6 @@ static void HandleGameButtonsExt(int id, int button)
 	TapeTogglePause(TAPE_TOGGLE_MANUAL);
       }
 
-      game_undo_executed = FALSE;
-
       break;
 
     case GAME_CTRL_ID_PLAY:
@@ -18314,17 +18311,6 @@ static void HandleGameButtonsExt(int id, int button)
       break;
 
     case GAME_CTRL_ID_UNDO:
-      // Important: When using "save snapshot when collecting an item" mode,
-      // load last (current) snapshot for first "undo" after pressing "pause"
-      // (else the last-but-one snapshot would be loaded, because the snapshot
-      // pointer already points to the last snapshot when pressing "pause",
-      // which is fine for "every step/move" mode, but not for "every collect")
-      if (game.snapshot.mode == SNAPSHOT_MODE_EVERY_COLLECT &&
-	  !game_undo_executed)
-	steps--;
-
-      game_undo_executed = TRUE;
-
       GameUndoSteps(steps);
       break;
 
