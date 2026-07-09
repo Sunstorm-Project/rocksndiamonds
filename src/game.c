@@ -18230,7 +18230,7 @@ static void GameUndoRedoExt(void)
   BackToFront();
 }
 
-static void GameUndo(int steps)
+static void GameUndoSteps(int steps)
 {
   if (!CheckEngineSnapshotList())
     return;
@@ -18244,7 +18244,7 @@ static void GameUndo(int steps)
   GameUndoRedoExt();
 }
 
-static void GameRedo(int steps)
+static void GameRedoSteps(int steps)
 {
   if (!CheckEngineSnapshotList())
     return;
@@ -18325,11 +18325,11 @@ static void HandleGameButtonsExt(int id, int button)
 
       game_undo_executed = TRUE;
 
-      GameUndo(steps);
+      GameUndoSteps(steps);
       break;
 
     case GAME_CTRL_ID_REDO:
-      GameRedo(steps);
+      GameRedoSteps(steps);
       break;
 
     case GAME_CTRL_ID_SAVE:
