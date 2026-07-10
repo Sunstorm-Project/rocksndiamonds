@@ -11377,6 +11377,16 @@ void getGraphicSourceObjectExt_EM(struct GraphicInfo_EM *g_em,
   int base_graphic = el_act2img(effective_element, ACTION_DEFAULT);
   int base_crumbled = el_act2crm(effective_element, ACTION_DEFAULT);
   boolean has_crumbled_graphics = (base_crumbled != base_graphic);
+
+  if (graphic == base_graphic)
+  {
+    // use graphic of smashing element, not smashed element, if no smashing animation defined
+    if (action == ACTION_SMASHED_BY_ROCK)
+      graphic = IMG_ROCK;
+    if (action == ACTION_SMASHED_BY_SPRING)
+      graphic = IMG_SPRING;
+  }
+
   struct GraphicInfo *g = &graphic_info[graphic];
   int sync_frame;
 
