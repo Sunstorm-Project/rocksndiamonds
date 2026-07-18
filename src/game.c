@@ -3566,8 +3566,30 @@ static void InitGameEngine(void)
     (game.engine_version <= VERSION_IDENT(2,0,1,0) && tape.playing &&
      tape.game_version < VERSION_IDENT(4,4,2,4));
 
+  /*
+    Summary of bugfix/change:
+    Removed move delay of the player.
+
+    Fixed/changed in version:
+    3.1.1
+
+    Fixed/changed for certain old levels in version:
+    4.4.2.4
+
+    Description:
+    Before 3.1.1, a move delay of the player was used every time the player
+    tried to move, but could not (because of being blocked). In general, it
+    is safe to not use this delay even for old levels, as it can always be
+    reproduced by waiting a few frames before moving the player again.
+
+    Solution:
+    Only use this behavior for existing solution tapes which rely on it, but
+    do not use it anymore when playing these old levels with newer versions.
+  */
+
   game.use_old_move_delay =
-    (game.engine_version < VERSION_IDENT(3,1,1,0));
+    (game.engine_version < VERSION_IDENT(3,1,1,0) && tape.playing &&
+     tape.game_version < VERSION_IDENT(4,4,2,4));
 
   game.use_explosion_bug =
     (game.engine_version < VERSION_IDENT(4,4,2,0));
