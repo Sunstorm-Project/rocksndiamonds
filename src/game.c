@@ -20,6 +20,7 @@
 #include "tape.h"
 #include "network.h"
 #include "anim.h"
+#include "config.h"
 
 
 // DEBUG SETTINGS
