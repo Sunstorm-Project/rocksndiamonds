@@ -3534,6 +3534,9 @@ static void InitGameEngine(void)
   game.use_block_last_field_bug =
     (game.engine_version < VERSION_IDENT(3,1,1,0));
 
+  game.use_old_initial_move_delay =
+    (game.engine_version <= VERSION_IDENT(2,0,1,0));
+
   game.use_explosion_bug =
     (game.engine_version < VERSION_IDENT(4,4,2,0));
 
@@ -3603,7 +3606,7 @@ static void InitGameEngine(void)
   // dynamically adjust player properties according to game engine version
   for (i = 0; i < MAX_PLAYERS; i++)
     game.initial_move_delay[i] =
-      (game.engine_version <= VERSION_IDENT(2,0,1,0) ?
+      (game.use_old_initial_move_delay ?
        game.initial_move_delay_value[i] : 0);
 
   // ---------- initialize player's initial push delay ------------------------
