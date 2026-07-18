@@ -234,6 +234,7 @@ struct GameInfo
   boolean max_num_changes_per_frame;
   boolean use_reverse_scan_direction;
   boolean use_old_initial_move_delay;
+  boolean use_old_move_delay;
 
   // flags to indicate which game actions are used in this game
   boolean use_key_actions;

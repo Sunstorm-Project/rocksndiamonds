@@ -3566,6 +3566,9 @@ static void InitGameEngine(void)
     (game.engine_version <= VERSION_IDENT(2,0,1,0) && tape.playing &&
      tape.game_version < VERSION_IDENT(4,4,2,4));
 
+  game.use_old_move_delay =
+    (game.engine_version < VERSION_IDENT(3,1,1,0));
+
   game.use_explosion_bug =
     (game.engine_version < VERSION_IDENT(4,4,2,0));
 
@@ -14123,7 +14126,7 @@ boolean MovePlayer(struct PlayerInfo *player, int dx, int dy)
        is also allowed to move in the next frame (in old versions before 3.1.1,
        the player was forced to wait again for eight frames before next try) */
 
-    if (game.engine_version >= VERSION_IDENT(3,1,1,0))
+    if (!game.use_old_move_delay)
       player->move_delay = 0;	// allow direct movement in the next frame
   }
 
