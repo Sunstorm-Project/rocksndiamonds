@@ -3534,8 +3534,37 @@ static void InitGameEngine(void)
   game.use_block_last_field_bug =
     (game.engine_version < VERSION_IDENT(3,1,1,0));
 
+  /*
+    Summary of bugfix/change:
+    Removed initial move delay of the player.
+
+    Fixed/changed in version:
+    After 2.0.1
+
+    Fixed/changed for certain old levels in version:
+    4.4.2.4
+
+    Description:
+    Until 2.0.1, an initial move delay of the player was used (but apparently
+    not in all versions, as there are levels (see below) which are unsolvable
+    when using such an initial move delay). In general, it is safe to not use
+    this delay even for old levels, as it can always be reproduced by waiting
+    a few frames before moving the player.
+
+    Affected levels/tapes:
+    This problem breaks level 004 of level set "rnd_stephan_beyer" (from the
+    level collection "Contributions_1999") which cannot be played/solved with
+    such an initial move delay (with newer game versions that respect the old
+    game engine version).
+
+    Solution:
+    Only use this behavior for existing solution tapes which rely on it, but
+    do not use it anymore when playing these old levels with newer versions.
+  */
+
   game.use_old_initial_move_delay =
-    (game.engine_version <= VERSION_IDENT(2,0,1,0));
+    (game.engine_version <= VERSION_IDENT(2,0,1,0) && tape.playing &&
+     tape.game_version < VERSION_IDENT(4,4,2,4));
 
   game.use_explosion_bug =
     (game.engine_version < VERSION_IDENT(4,4,2,0));
