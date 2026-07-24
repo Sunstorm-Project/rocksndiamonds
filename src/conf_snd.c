@@ -188,6 +188,7 @@ struct ConfigInfo sound_config[] =
   { "dc_magic_wall.filling",			"quirk.wav"			},
   { "[amoeba].waiting",				UNDEFINED_FILENAME		},
   { "[amoeba].growing",				"amoebe.wav"			},
+  { "[amoeba].impact",				"amoebe.wav"			},
   { "[amoeba].dropping",			UNDEFINED_FILENAME		},
   { "acid.splashing",				"blurb.wav"			},
   { "[quicksand].filling",			UNDEFINED_FILENAME		},
