@@ -12,7 +12,8 @@ void setLevelInfoToDefaults_EM(void)
 {
   int i, j, x, y;
 
-  native_em_level.file_version = FILE_VERSION_EM_ACTUAL;
+  // must be set to "unknown" for non-native EM engine level files
+  native_em_level.file_version = FILE_VERSION_EM_UNKNOWN;
   native_em_level.cav = &cav;
 
   game_em.lev = &lev;
