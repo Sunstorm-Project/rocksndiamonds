@@ -254,7 +254,7 @@ struct ConfigInfo sound_config[] =
   { "[timegate].closing",			"oeffnen.wav"			},
   { "[timegate].passing",			"gate.wav"			},
   { "[conveyor_belt_switch].activating",	UNDEFINED_FILENAME		},
-  { "[conveyor_belt].active",			UNDEFINED_FILENAME		},
+  { "[conveyor_belt].active",			"conveyor.wav"			},
   { "[conveyor_belt_switch].deactivating",	UNDEFINED_FILENAME		},
   { "light_switch.activating",			UNDEFINED_FILENAME		},
   { "light_switch.deactivating",		UNDEFINED_FILENAME		},
