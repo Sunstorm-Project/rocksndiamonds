@@ -3775,7 +3775,7 @@ void InitElementPropertiesStatic(void)
     EL_SP_CHIP_BOTTOM,
 
     // additional elements that appeared in newer Supaplex levels
-    EL_INVISIBLE_WALL,
+    EL_SP_INVISIBLE_WALL,
 
     // additional gravity port elements (not switching, but setting gravity)
     EL_SP_GRAVITY_ON_PORT_LEFT,
@@ -3943,6 +3943,8 @@ void InitElementPropertiesStatic(void)
     EL_SP_TERMINAL_ACTIVE,
     EL_SP_EXIT_CLOSED,
     EL_SP_EXIT_OPEN,
+    EL_SP_INVISIBLE_WALL,
+    EL_SP_INVISIBLE_WALL_ACTIVE,
     EL_INVISIBLE_STEELWALL,
     EL_INVISIBLE_STEELWALL_ACTIVE,
     EL_INVISIBLE_WALL,
@@ -4009,6 +4011,8 @@ void InitElementPropertiesStatic(void)
     EL_SP_TERMINAL_ACTIVE,
     EL_SP_EXIT_CLOSED,
     EL_SP_EXIT_OPEN,
+    EL_SP_INVISIBLE_WALL,
+    EL_SP_INVISIBLE_WALL_ACTIVE,
     EL_INVISIBLE_WALL,
     EL_INVISIBLE_WALL_ACTIVE,
     EL_SWITCHGATE_SWITCH_UP,
@@ -4505,6 +4509,7 @@ void InitElementPropertiesStatic(void)
     EL_EM_DYNAMITE,
     EL_INVISIBLE_STEELWALL,
     EL_INVISIBLE_WALL,
+    EL_SP_INVISIBLE_WALL,
     EL_INVISIBLE_SAND,
     EL_LAMP,
     EL_LAMP_ACTIVE,

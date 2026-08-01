@@ -7086,9 +7086,9 @@ static int editor_hl_supaplex[] =
 static int editor_el_supaplex[] =
 {
   EL_SP_MURPHY,
-  EL_EMPTY,
   EL_SP_BASE,
   EL_SP_BUGGY_BASE,
+  EL_SP_INVISIBLE_WALL,
 
   EL_SP_INFOTRON,
   EL_SP_ZONK,

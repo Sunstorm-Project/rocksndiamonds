@@ -8182,6 +8182,11 @@ struct ElementNameInfo element_name_info[MAX_NUM_ELEMENTS + 1] =
     "bdx_unused",
     "-"
   },
+  {
+    "sp_invisible_wall",
+    "wall",
+    "Invisible normal wall (SP style)"
+  },
 
   // --------------------------------------------------------------------------
   // "real" (and therefore drawable) runtime elements
@@ -8611,6 +8616,11 @@ struct ElementNameInfo element_name_info[MAX_NUM_ELEMENTS + 1] =
   {
     "bdx_magic_wall.active",
     "magic_wall",
+    "-"
+  },
+  {
+    "sp_invisible_wall.active",
+    "wall",
     "-"
   },
 

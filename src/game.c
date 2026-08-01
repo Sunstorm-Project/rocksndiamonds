@@ -2234,6 +2234,7 @@ static void InitField(int x, int y, boolean init_game)
     case EL_INVISIBLE_STEELWALL:
     case EL_INVISIBLE_WALL:
     case EL_INVISIBLE_SAND:
+    case EL_SP_INVISIBLE_WALL:
       if (game.light_time_left > 0 ||
 	  game.lenses_time_left > 0)
         Tile[x][y] = getInvisibleActiveFromInvisibleElement(element);
@@ -7326,6 +7327,7 @@ static int getInvisibleActiveFromInvisibleElement(int element)
   return (element == EL_INVISIBLE_STEELWALL ? EL_INVISIBLE_STEELWALL_ACTIVE :
 	  element == EL_INVISIBLE_WALL      ? EL_INVISIBLE_WALL_ACTIVE :
 	  element == EL_INVISIBLE_SAND      ? EL_INVISIBLE_SAND_ACTIVE :
+	  element == EL_SP_INVISIBLE_WALL   ? EL_SP_INVISIBLE_WALL_ACTIVE :
 	  element);
 }
 
@@ -7334,6 +7336,7 @@ static int getInvisibleFromInvisibleActiveElement(int element)
   return (element == EL_INVISIBLE_STEELWALL_ACTIVE ? EL_INVISIBLE_STEELWALL :
 	  element == EL_INVISIBLE_WALL_ACTIVE      ? EL_INVISIBLE_WALL :
 	  element == EL_INVISIBLE_SAND_ACTIVE      ? EL_INVISIBLE_SAND :
+	  element == EL_SP_INVISIBLE_WALL_ACTIVE   ? EL_SP_INVISIBLE_WALL :
 	  element);
 }
 
@@ -7371,7 +7374,8 @@ static void RedrawAllLightSwitchesAndInvisibleElements(void)
     }
     else if (element == EL_INVISIBLE_STEELWALL ||
 	     element == EL_INVISIBLE_WALL ||
-	     element == EL_INVISIBLE_SAND)
+	     element == EL_INVISIBLE_SAND ||
+	     element == EL_SP_INVISIBLE_WALL)
     {
       if (game.light_time_left > 0)
 	Tile[x][y] = getInvisibleActiveFromInvisibleElement(element);
@@ -7384,7 +7388,8 @@ static void RedrawAllLightSwitchesAndInvisibleElements(void)
     }
     else if (element == EL_INVISIBLE_STEELWALL_ACTIVE ||
 	     element == EL_INVISIBLE_WALL_ACTIVE ||
-	     element == EL_INVISIBLE_SAND_ACTIVE)
+	     element == EL_INVISIBLE_SAND_ACTIVE ||
+	     element == EL_SP_INVISIBLE_WALL_ACTIVE)
     {
       if (game.light_time_left == 0)
 	Tile[x][y] = getInvisibleFromInvisibleActiveElement(element);
@@ -7420,7 +7425,8 @@ static void RedrawAllInvisibleElementsForLenses(void)
     }
     else if (element == EL_INVISIBLE_STEELWALL ||
 	     element == EL_INVISIBLE_WALL ||
-	     element == EL_INVISIBLE_SAND)
+	     element == EL_INVISIBLE_SAND ||
+	     element == EL_SP_INVISIBLE_WALL)
     {
       if (game.lenses_time_left > 0)
 	Tile[x][y] = getInvisibleActiveFromInvisibleElement(element);
@@ -7433,7 +7439,8 @@ static void RedrawAllInvisibleElementsForLenses(void)
     }
     else if (element == EL_INVISIBLE_STEELWALL_ACTIVE ||
 	     element == EL_INVISIBLE_WALL_ACTIVE ||
-	     element == EL_INVISIBLE_SAND_ACTIVE)
+	     element == EL_INVISIBLE_SAND_ACTIVE ||
+	     element == EL_SP_INVISIBLE_WALL_ACTIVE)
     {
       if (game.lenses_time_left == 0)
 	Tile[x][y] = getInvisibleFromInvisibleActiveElement(element);

@@ -10618,7 +10618,7 @@ int map_element_RND_to_SP(int element_rnd)
     element_sp = element_rnd - EL_SP_START;
   else if (element_rnd == EL_EMPTY_SPACE)
     element_sp = 0x00;
-  else if (element_rnd == EL_INVISIBLE_WALL)
+  else if (element_rnd == EL_INVISIBLE_WALL || element_rnd == EL_SP_INVISIBLE_WALL)
     element_sp = 0x28;
 
   return element_sp;
@@ -10632,7 +10632,7 @@ int map_element_SP_to_RND(int element_sp)
       element_sp <= 0x27)
     element_rnd = EL_SP_START + element_sp;
   else if (element_sp == 0x28)
-    element_rnd = EL_INVISIBLE_WALL;
+    element_rnd = EL_SP_INVISIBLE_WALL;
 
   return element_rnd;
 }

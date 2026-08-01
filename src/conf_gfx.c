@@ -2068,6 +2068,13 @@ struct ConfigInfo image_config[] =
   { "sp_hardware_base_6.ypos",				"4"				},
   { "sp_hardware_base_6.frames",			"1"				},
 
+  { "sp_invisible_wall",				UNDEFINED_FILENAME		},
+  { "sp_invisible_wall.clone_from",			"invisible_wall"		},
+  { "sp_invisible_wall.EDITOR",				UNDEFINED_FILENAME		},
+  { "sp_invisible_wall.EDITOR.clone_from",		"invisible_wall.EDITOR"		},
+  { "sp_invisible_wall.active",				UNDEFINED_FILENAME		},
+  { "sp_invisible_wall.active.clone_from",		"invisible_wall.active"		},
+
   // images for Sokoban style elements and actions
 
   { "sokoban_object",					"RocksElements.png"		},
