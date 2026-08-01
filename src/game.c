@@ -1264,6 +1264,7 @@ static void CheckGravityMovement(struct PlayerInfo *);
 static void CheckGravityMovementWhenNotMoving(struct PlayerInfo *);
 static void KillPlayerUnlessEnemyProtected(int, int);
 static void KillPlayerUnlessExplosionProtected(int, int);
+static void RedrawAllLightSwitchesAndInvisibleElements(void);
 
 static void CheckNextToConditions(int, int);
 static void TestIfPlayerNextToCustomElement(int, int);
@@ -5132,8 +5133,12 @@ void InitGame(void)
     DrawAllPlayers();
 
     // after drawing the level, correct some elements
+
     if (game.timegate_time_left == 0)
       CloseAllOpenTimegates();
+
+    if (game.light_time_left > 0)
+      RedrawAllLightSwitchesAndInvisibleElements();
   }
 
   // blit playfield from scroll buffer to normal back buffer for fading in
