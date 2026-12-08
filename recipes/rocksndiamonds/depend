@@ -1,0 +1,7 @@
+P SSTlsolc  POSIX compatibility library
+P SSTzlib   zlib compression library
+P SSTsdl2   Simple DirectMedia Layer 2
+P SSTspfb   SPARC framebuffer rendering library
+P SSTsdi    SDL2 image loading library
+P SSTsdm    SDL2 audio mixer library
+P SSTsdn    SDL2 networking library
