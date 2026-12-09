@@ -1,7 +1,7 @@
 PKG_CODE="SSTrndia"
 VERSION="4.4.1.3"
 URL="https://www.artsoft.org/RELEASES/linux/rocksndiamonds/rocksndiamonds-4.4.1.3-linux.tar.gz"
-SHA256=""
+SHA256="11bc23846bbd6db3172e4f08e92880a758ca63f082a33553ad8c38f4eb2f9077"
 
 build_rocksndiamonds() {
     banner "Building: rocksndiamonds ${VERSION}"
