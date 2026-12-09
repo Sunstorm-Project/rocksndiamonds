@@ -49,8 +49,7 @@ build_rocksndiamonds() {
 
     # Manual install — no make install target for cross-compilation
     log "  Installing rocksndiamonds to staging..."
-    mkdir -p "${staging_destination}${PREFIX}/bin" \
-             "${staging_destination}${PREFIX}/share/rocksndiamonds"
+    mkdir -p "${staging_destination}${PREFIX}/bin" || return 1
 
     # Prefer src/ (where make puts the freshly built binary)
     if [ -f src/rocksndiamonds ]; then
@@ -71,12 +70,12 @@ build_rocksndiamonds() {
         return 1
     fi
 
-    # Copy game data directories
-    for data_directory in graphics sounds music levels docs; do
-        if [ -d "${data_directory}" ]; then
-            cp -r "${data_directory}" "${staging_destination}${PREFIX}/share/rocksndiamonds/"
-        fi
-    done
+    # Keep the engine separate from the upstream artwork, music, and levels.
+    local documentation_dir="${staging_destination}${PREFIX}/share/doc/rocksndiamonds"
+    mkdir -p "${documentation_dir}" || return 1
+    cp COPYING CREDITS "${documentation_dir}/" || return 1
+    cp src/game_bd/COPYING "${documentation_dir}/COPYING.game_bd" || return 1
+    cp "${PACKAGES_DIR}/rocksndiamonds/README.Solaris" "${documentation_dir}/" || return 1
 
     pkg_staging "${PKG_CODE}" "${VERSION}" "${staging_destination}" "${PACKAGES_DIR}/rocksndiamonds"
 }
